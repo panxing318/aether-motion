@@ -1,0 +1,23 @@
+name: Feature or motion idea
+description: Suggest a focused improvement
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does it solve?
+      description: Describe the user need, not only the implementation.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed interaction
+      description: Explain the motion, API and reduced-motion fallback.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: References and license
+      description: Link visual references. Confirm any code or media can legally be redistributed under MIT.
