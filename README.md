@@ -1,34 +1,48 @@
 <div align="center">
-  <img src="docs/assets/demo.png" alt="Aether Motion — cinematic motion primitives for React" width="100%" />
+  <img src="docs/assets/fx100.png" alt="Aether Motion FX100 — 100 live generative effects" width="100%" />
 
   # Aether Motion
 
   **Make the web feel alive.**
 
-  Eight cinematic motion primitives for React + TypeScript.<br />
-  WebGL atmosphere, 3D particles, scroll stories and micro-interactions — with readable source.
+  100 live generative effects + 8 cinematic motion primitives for React + TypeScript.<br />
+  Canvas, WebGL, Three.js, shaders and scroll choreography — with readable source.
 
   [![CI](https://github.com/panxing318/aether-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/panxing318/aether-motion/actions/workflows/ci.yml)
   [![License: MIT](https://img.shields.io/badge/License-MIT-d6ff5f.svg)](LICENSE)
   [![React 19](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev)
   [![TypeScript](https://img.shields.io/badge/TypeScript-ready-3178c6.svg)](https://www.typescriptlang.org)
 
-  **[Live demo](https://panxing318.github.io/aether-motion/) · [Quick start](#quick-start) · [Effects](#the-collection) · [Contributing](CONTRIBUTING.md)**
+  **[Enter FX100](https://panxing318.github.io/aether-motion/#fx100) · [Quick start](#quick-start) · [The collection](#fx100--the-collection) · [Contributing](CONTRIBUTING.md)**
 
 </div>
 
-## Why Aether?
+## 100 effects. Zero stock footage.
 
-Most animation demos stop at “looks good in a GIF.” Aether is built to be taken apart, understood and shipped.
+FX100 is an interactive generative-art playground, not a screenshot gallery or a list of ideas. Every preset is rendered live in your browser and can be tuned while it runs.
 
-- **Eight useful primitives** — not eighty near-identical variants.
-- **Real source beside every demo** — inspect and copy it from the playground.
-- **No stock footage or image downloads** — the visual system is generated with WebGL, SVG and CSS.
-- **Motion with manners** — reduced-motion fallbacks, keyboard-friendly controls and touch support.
-- **Performance-aware** — capped pixel ratios, deterministic geometry and off-screen rendering pauses.
+- **100 runnable presets** across optics, particles, typography, generative art and 3D-style scenes.
+- **25 real rendering engines** with four distinct presets each — shared architecture, not 100 copy-pasted components.
+- **Live controls** for speed, intensity, density and six color palettes.
+- **Pointer-reactive stage** with previous/next, random, pause and fullscreen controls.
+- **Search, category filters and persistent favorites** across the complete collection.
+- **Keyboard navigation** — arrow keys switch effects, Space pauses and F enters fullscreen when the stage is focused.
+- **Readable source** — inspect the renderer and catalog, then take the code apart.
 - **MIT licensed** — use it in personal and commercial work.
 
-## The collection
+## FX100 — the collection
+
+| Category | Presets | Examples |
+| --- | ---: | --- |
+| Optics | 20 | Lenticular, Iris Gallery, Concave, Loupe Zoom, RGB Glitch |
+| Particles | 20 | Particle Team, Particle Text, Stipple Shader, Flow Field, Orbit System |
+| Typography | 20 | Vapor Type, Elastic Type, Text Morph, Gravity Type, ASCII Ripple |
+| Generative | 20 | Pixel Dither, Infinite Grid, Halftone Dots, Swirl Blend, Fractal |
+| Scenes | 20 | Elastic Reel, Pond Ripple, Depth Card, Blurred Rays, Warp Grid |
+
+The original 20 requested directions are preserved as source presets and expanded into 100 named variations. The complete machine-readable collection lives in [`src/fx/catalog.ts`](src/fx/catalog.ts); all 25 Canvas renderers live in [`src/fx/renderers.ts`](src/fx/renderers.ts).
+
+## Eight core motion primitives
 
 | Primitive | What it does | Stack |
 | --- | --- | --- |
@@ -52,36 +66,38 @@ npm install
 npm run dev
 ```
 
-Open the local URL printed by Vite. Every demo includes a **View source** button.
+Open the local URL printed by Vite. Choose **Enter FX100** to launch the playground.
 
-### Use a primitive in your project
+### Use a generative effect
 
-Copy the relevant component from `src/components/effects`, its dependencies and `src/styles/effects.css`. Install the peer libraries:
-
-```bash
-npm install react react-dom motion three
-```
+Copy `src/fx/catalog.ts`, `src/fx/renderers.ts`, `src/components/lab/FxCanvas.tsx` and `src/components/ui/MotionProvider.tsx`, or use the library exports from `src/index.ts`.
 
 ```tsx
-import { AuroraBackground, MagneticButton, MotionProvider } from './aether';
-import './aether/styles/effects.css';
+import { FxCanvas, MotionProvider, fxCatalog, fxPalettes } from './aether';
+import './aether/styles/fx.css';
 
-export function Hero() {
+export function VisualStage() {
   return (
     <MotionProvider>
-      <section style={{ position: 'relative', minHeight: '80vh', overflow: 'hidden' }}>
-        <AuroraBackground colors={['#183d32', '#7653a6', '#d6ff5f']} />
-        <div style={{ position: 'relative', padding: '15vh 8vw' }}>
-          <h1>Your idea, with atmosphere.</h1>
-          <MagneticButton showArrow>Start creating</MagneticButton>
-        </div>
-      </section>
+      <div style={{ position: 'relative', minHeight: '70vh' }}>
+        <FxCanvas
+          effect={fxCatalog[26]}
+          palette={fxPalettes[0]}
+          speed={1}
+          intensity={1.2}
+          density={1}
+        />
+      </div>
     </MotionProvider>
   );
 }
 ```
 
-A packaged npm release is on the [roadmap](#roadmap). The source-first workflow is available today and keeps customization simple.
+For the eight core primitives, install the peer libraries and copy the relevant component from `src/components/effects` plus its dependencies:
+
+```bash
+npm install react react-dom motion three
+```
 
 ## Scripts
 
@@ -89,7 +105,7 @@ A packaged npm release is on the [roadmap](#roadmap). The source-first workflow 
 npm run dev        # Start the playground
 npm run build      # Type-check and build the demo
 npm run preview    # Preview the production build
-npm test           # Run geometry and motion-math tests
+npm test           # Run catalog, geometry and motion-math tests
 npm run build:lib  # Bundle the component library with tsup
 ```
 
@@ -98,34 +114,38 @@ npm run build:lib  # Bundle the component library with tsup
 ```text
 src/
 ├── components/
-│   ├── effects/       # Copy-ready motion primitives
+│   ├── effects/       # Eight copy-ready motion primitives
+│   ├── lab/           # FX100 stage, canvas lifecycle and collection browser
 │   └── ui/            # Playground, source dialog and motion controls
+├── fx/
+│   ├── catalog.ts     # 100 typed presets, categories and palettes
+│   └── renderers.ts   # 25 original realtime Canvas renderers
 ├── hooks/             # Responsive helpers
 ├── lib/               # Deterministic geometry and motion math
-├── styles/            # Effect and playground styles
+├── styles/            # Core, effect and FX100 styles
 ├── App.tsx            # Interactive documentation
 └── index.ts           # Library exports
 ```
 
 ## Performance and accessibility
 
-Aether caps WebGL pixel ratios, pauses particle rendering off-screen, and uses deterministic point clouds to avoid unnecessary regeneration. The demo provides a global motion pause. Components also respond to `prefers-reduced-motion`; scroll scenes become readable static layouts when reduced motion is requested.
+Aether caps pixel ratios, pauses off-screen particle rendering and uses deterministic geometry to avoid unnecessary regeneration. FX100 thumbnails render only near the viewport and are capped at 24 fps; the main stage can run at 60 fps. Reduced-motion preferences and the global motion pause freeze generative scenes on a readable frame.
 
-For production, profile on your target devices and tune particle count, shader complexity and section length to your content. A smooth demo is a starting point, not a substitute for device testing.
+For production, profile on your target devices and tune density, renderer complexity and thumbnail count. A smooth demo is a starting point, not a substitute for device testing.
 
 ## Design research
 
-The initial direction draws on public interaction patterns seen across Motion, GetLayers, ScrollHaus and Aurelia Sites. Where public metrics exist, they informed the selection: GetLayers listed Relay (387 likes), Lumière (366), Hale & Hone (355), Mirror Hall (176), Tunnel Gallery (154) and Cards Cascade (115) when reviewed on 2026-12-17.
+The initial direction draws on public interaction patterns seen across Motion, GetLayers, ScrollHaus and Aurelia Sites. Where public metrics exist, they informed selection: GetLayers listed Relay (387 likes), Lumière (366), Hale & Hone (355), Mirror Hall (176), Tunnel Gallery (154) and Cards Cascade (115) when reviewed on 2026-12-17.
 
-**No proprietary template source, prompt pack, image, video or frame sequence is redistributed here.** Implementations and artwork in this repository were written for Aether. See [docs/research.md](docs/research.md) for links, selection notes and license boundaries.
+**No proprietary template source, prompt pack, image, video or frame sequence is redistributed here.** All renderer implementations and artwork in this repository were written for Aether. See [docs/research.md](docs/research.md) for links, selection notes and license boundaries.
 
 ## Roadmap
 
 - [ ] Publish the component package to npm
 - [ ] Add a copy-component CLI
-- [ ] Add keyboard-navigable scene controls
 - [ ] Add Vue and Svelte adapters
-- [ ] Add automated browser and mobile visual checks
+- [ ] Add automated mobile visual regression checks
+- [ ] Add WebGL shader versions of selected FX100 renderers
 - [ ] Grow the collection through community contributions
 
 ## Contributing

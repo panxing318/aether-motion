@@ -1,4 +1,11 @@
 import './styles/effects.css';
+import './styles/fx.css';
+
+export { FxCanvas } from './components/lab/FxCanvas';
+export { fxCatalog, fxPalettes, getFxById } from './fx/catalog';
+export { prepareFxCanvas, renderers } from './fx/renderers';
+export type { FxCategory, FxDefinition, FxPalette, RendererId } from './fx/catalog';
+export type { FxRenderState } from './fx/renderers';
 
 export { AuroraBackground } from './components/effects/AuroraBackground';
 export { CardCascade } from './components/effects/CardCascade';

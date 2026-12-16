@@ -16,7 +16,7 @@ export function Header() {
     <header className="site-header">
       <Logo />
       <nav className="main-nav" aria-label="Main navigation">
-        <a href="#effects">Effects</a><a href="#principles">Principles</a><a href="#quickstart">Quick start</a>
+        <a href="#fx100">FX100</a><a href="#effects">Primitives</a><a href="#principles">Principles</a><a href="#quickstart">Quick start</a>
       </nav>
       <div className="header-actions">
         <button className="motion-toggle" type="button" aria-pressed={paused} onClick={() => setPaused(!paused)} title={paused ? 'Enable motion' : 'Pause motion'}>

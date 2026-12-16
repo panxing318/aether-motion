@@ -1,7 +1,7 @@
 {
   "name": "aether-motion",
-  "version": "0.1.0",
-  "description": "Cinematic motion primitives for the modern web. React, TypeScript, WebGL and Three.js.",
+  "version": "0.2.0",
+  "description": "100 live generative effects, 25 renderers and cinematic motion primitives for React, TypeScript, Canvas, WebGL and Three.js.",
   "license": "MIT",
   "author": "Muyan",
   "type": "module",

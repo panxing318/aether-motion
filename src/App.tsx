@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight, ArrowUpRight, Box, Gauge, Github, Layers3, ShieldCheck } from 'lucide-react';
+import { useState } from 'react';
 import { AuroraBackground } from './components/effects/AuroraBackground';
 import auroraSource from './components/effects/AuroraBackground.tsx?raw';
 import { CardCascade } from './components/effects/CardCascade';
@@ -16,6 +17,9 @@ import splitSource from './components/effects/SplitText.tsx?raw';
 import tiltSource from './components/effects/TiltCard.tsx?raw';
 import { TiltCard } from './components/effects/TiltCard';
 import { AuroraPlayground } from './components/ui/AuroraPlayground';
+import { FxLab } from './components/lab/FxLab';
+import { CodeDialog } from './components/ui/CodeDialog';
+import rendererSource from './fx/renderers.ts?raw';
 import { Footer, Header } from './components/ui/Chrome';
 import { CopyButton } from './components/ui/CopyButton';
 import { DemoSection } from './components/ui/DemoSection';
@@ -33,14 +37,14 @@ function Hero() {
       <div className="hero-grid" aria-hidden="true" />
       <ParticleField className="hero-particles" count={4800} shape="orb" speed={0.55} />
       <div className="hero-content">
-        <div className="hero-badge"><span className="live-dot" /><span>OPEN SOURCE / MIT LICENSE</span><span className="hero-version">V0.1.0</span></div>
+        <div className="hero-badge"><span className="live-dot" /><span>OPEN SOURCE / MIT LICENSE</span><span className="hero-version">V0.2.0 — FX100</span></div>
         <h1><SplitText text="MAKE THE WEB" /><SplitText className="hero-title-accent" text="FEEL ALIVE." delay={0.18} /></h1>
-        <p className="hero-description">Cinematic motion primitives for people who refuse to ship ordinary. React + TypeScript, WebGL and scroll-driven scenes—ready to make your own.</p>
+        <p className="hero-description">100 live generative effects. 25 real renderers. Zero stock footage. Tune, remix and ship visual experiences that refuse to be ignored.</p>
         <div className="hero-actions">
-          <MagneticButton showArrow onClick={() => document.querySelector('#effects')?.scrollIntoView({ behavior: 'smooth' })}>Explore the effects</MagneticButton>
+          <MagneticButton showArrow onClick={() => document.querySelector('#fx100')?.scrollIntoView({ behavior: 'smooth' })}>Enter FX100</MagneticButton>
           <a className="secondary-button" href="https://github.com/panxing318/aether-motion" target="_blank" rel="noreferrer"><Github size={18} /><span>Star on GitHub</span></a>
         </div>
-        <div className="hero-stats"><div><strong>08</strong><span>MOTION PRIMITIVES</span></div><div><strong>00</strong><span>IMAGE ASSETS</span></div><div><strong>MIT</strong><span>USE IT ANYWHERE</span></div></div>
+        <div className="hero-stats"><div><strong>100</strong><span>LIVE GENERATIVE FX</span></div><div><strong>25</strong><span>RENDERING ENGINES</span></div><div><strong>MIT</strong><span>USE IT ANYWHERE</span></div></div>
       </div>
       <div className="hero-side-label"><span>SCROLL TO DIRECT</span><ArrowDown size={17} /></div>
       <div className="hero-caption"><span>REAL-TIME / REVERSIBLE / RESPONSIVE</span><span>NO STOCK FOOTAGE. JUST CODE.</span></div>
@@ -76,14 +80,16 @@ function QuickStart() {
 }
 
 export default function App() {
+  const [source, setSource] = useState<{ title: string; file: string; component: string; effect: string } | null>(null);
   return (
     <MotionProvider>
       <Header />
       <main>
         <Hero />
-        <div className="motion-marquee" aria-hidden="true"><div><span>WEBGL</span><i>✳</i><span>SCROLL STORIES</span><i>✳</i><span>3D PARTICLES</span><i>✳</i><span>MICRO INTERACTIONS</span><i>✳</i><span>WEBGL</span><i>✳</i><span>SCROLL STORIES</span><i>✳</i><span>3D PARTICLES</span><i>✳</i><span>MICRO INTERACTIONS</span><i>✳</i></div></div>
+        <div className="motion-marquee" aria-hidden="true"><div><span>100 GENERATIVE FX</span><i>✳</i><span>25 LIVE RENDERERS</span><i>✳</i><span>ZERO STOCK FOOTAGE</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i><span>100 GENERATIVE FX</span><i>✳</i><span>25 LIVE RENDERERS</span><i>✳</i><span>ZERO STOCK FOOTAGE</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i></div></div>
+        <FxLab onOpenSource={setSource} />
         <Principles />
-        <div className="effects-header" id="effects"><span className="eyebrow">THE COLLECTION / 08 PRIMITIVES</span><h2>Pick a direction.<br /><em>Take the code.</em></h2><p><Layers3 size={18} /> Every demo below includes its source.</p></div>
+        <div className="effects-header" id="effects"><span className="eyebrow">THE CORE / 08 PRIMITIVES</span><h2>Pick a direction.<br /><em>Take the code.</em></h2><p><Layers3 size={18} /> Every demo below includes its source.</p></div>
         <DemoSection id="aurora" index="01" eyebrow="WEBGL BACKGROUND" title="Atmosphere, on demand." description="A procedural aurora with pointer depth, layered noise and a subtle film finish. No video. No texture downloads." tags={['WebGL', 'GLSL', '< 8 KB']} code={auroraSource} codeTitle="AuroraBackground.tsx"><AuroraPlayground /></DemoSection>
         <DemoSection id="particles" index="02" eyebrow="3D PARTICLE SYSTEM" title="One field. Infinite forms." description="A deterministic Three.js point cloud that morphs between forms with spring-like pacing and pointer parallax." tags={['Three.js', 'Custom shaders', 'Interactive']} code={particleSource} codeTitle="ParticleField.tsx"><ParticlePlayground /></DemoSection>
         <DemoSection id="scroll-story" index="03" eyebrow="SCROLL CHOREOGRAPHY" title="Give visitors the timeline." description="A reversible, three-chapter object assembly. Scroll becomes the playhead; the story never traps the reader." tags={['Motion', 'useScroll', 'Reversible']} code={storySource} codeTitle="ScrollStory.tsx" wide><ScrollStory /></DemoSection>
@@ -93,6 +99,7 @@ export default function App() {
         <QuickStart />
       </main>
       <Footer />
+      <CodeDialog open={Boolean(source)} title={source ? `${source.title} — ${source.file}` : 'FX renderer'} code={rendererSource} onClose={() => setSource(null)} />
     </MotionProvider>
   );
 }
