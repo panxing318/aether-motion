@@ -20,6 +20,8 @@ import { AuroraPlayground } from './components/ui/AuroraPlayground';
 import { FxLab } from './components/lab/FxLab';
 import { CodeDialog } from './components/ui/CodeDialog';
 import rendererSource from './fx/renderers.ts?raw';
+import advancedRendererSource from './fx/advancedRenderers.ts?raw';
+import { useI18n } from './i18n';
 import { Footer, Header } from './components/ui/Chrome';
 import { CopyButton } from './components/ui/CopyButton';
 import { DemoSection } from './components/ui/DemoSection';
@@ -31,65 +33,69 @@ const HERO_COLORS: [string, string, string] = ['#153b30', '#60438c', '#d6ff5f'];
 const cloneCommand = 'git clone https://github.com/panxing318/aether-motion.git';
 
 function Hero() {
+  const { t } = useI18n();
   return (
     <section className="hero" id="top">
       <AuroraBackground colors={HERO_COLORS} speed={0.55} />
       <div className="hero-grid" aria-hidden="true" />
       <ParticleField className="hero-particles" count={4800} shape="orb" speed={0.55} />
       <div className="hero-content">
-        <div className="hero-badge"><span className="live-dot" /><span>OPEN SOURCE / MIT LICENSE</span><span className="hero-version">V0.2.0 — FX100</span></div>
-        <h1><SplitText text="MAKE THE WEB" /><SplitText className="hero-title-accent" text="FEEL ALIVE." delay={0.18} /></h1>
-        <p className="hero-description">100 live generative effects. 25 real renderers. Zero stock footage. Tune, remix and ship visual experiences that refuse to be ignored.</p>
+        <div className="hero-badge"><span className="live-dot" /><span>OPEN SOURCE / MIT LICENSE</span><span className="hero-version">{t('hero.version')}</span></div>
+        <h1><SplitText text={t('hero.titleA')} /><SplitText className="hero-title-accent" text={t('hero.titleB')} delay={0.18} /></h1>
+        <p className="hero-description">{t('hero.description')}</p>
         <div className="hero-actions">
-          <MagneticButton showArrow onClick={() => document.querySelector('#fx100')?.scrollIntoView({ behavior: 'smooth' })}>Enter FX100</MagneticButton>
+          <MagneticButton showArrow onClick={() => document.querySelector('#fx200')?.scrollIntoView({ behavior: 'smooth' })}>{t('hero.explore')}</MagneticButton>
           <a className="secondary-button" href="https://github.com/panxing318/aether-motion" target="_blank" rel="noreferrer"><Github size={18} /><span>Star on GitHub</span></a>
         </div>
-        <div className="hero-stats"><div><strong>100</strong><span>LIVE GENERATIVE FX</span></div><div><strong>25</strong><span>RENDERING ENGINES</span></div><div><strong>MIT</strong><span>USE IT ANYWHERE</span></div></div>
+        <div className="hero-stats"><div><strong>200</strong><span>{t('hero.effects')}</span></div><div><strong>50</strong><span>{t('hero.renderers')}</span></div><div><strong>MIT</strong><span>{t('hero.open')}</span></div></div>
       </div>
-      <div className="hero-side-label"><span>SCROLL TO DIRECT</span><ArrowDown size={17} /></div>
-      <div className="hero-caption"><span>REAL-TIME / REVERSIBLE / RESPONSIVE</span><span>NO STOCK FOOTAGE. JUST CODE.</span></div>
+      <div className="hero-side-label"><span>{t('hero.side')}</span><ArrowDown size={17} /></div>
+      <div className="hero-caption"><span>{t('hero.captionA')}</span><span>{t('hero.captionB')}</span></div>
     </section>
   );
 }
 
 function Principles() {
+  const { t } = useI18n();
   const cards = [
-    { icon: Gauge, index: '01', title: 'Performance is a feature.', copy: 'Capped pixel ratios, deterministic geometry, off-screen pausing and zero heavyweight media.' },
-    { icon: ShieldCheck, index: '02', title: 'Access is not optional.', copy: 'Reduced-motion fallbacks, semantic markup, keyboard controls and touch-friendly interactions.' },
-    { icon: Box, index: '03', title: 'Own every line.', copy: 'Readable source, copy-ready components and no locked-in service. MIT means MIT.' },
+    { icon: Gauge, index: '01', title: t('principle.one.title'), copy: t('principle.one.body') },
+    { icon: ShieldCheck, index: '02', title: t('principle.two.title'), copy: t('principle.two.body') },
+    { icon: Box, index: '03', title: t('principle.three.title'), copy: t('principle.three.body') },
   ];
   return (
     <section className="principles" id="principles">
-      <div className="principles-heading"><span className="eyebrow">THE AETHER STANDARD</span><h2>Not another UI kit.<br /><em>A motion engine.</em></h2><p>Beautiful is the baseline. These primitives are built to be understood, tuned and shipped.</p></div>
+      <div className="principles-heading"><span className="eyebrow">{t('principles.eyebrow')}</span><h2>{t('principles.titleA')}<br /><em>{t('principles.titleB')}</em></h2><p>{t('principles.description')}</p></div>
       <div className="principle-grid">{cards.map(({ icon: Icon, ...card }) => <TiltCard key={card.index} className="principle-card" intensity={5}><div className="principle-card-top"><span>{card.index}</span><Icon size={23} /></div><h3>{card.title}</h3><p>{card.copy}</p><ArrowUpRight className="principle-arrow" size={20} /></TiltCard>)}</div>
     </section>
   );
 }
 
 function QuickStart() {
+  const { t } = useI18n();
   return (
     <section className="quickstart" id="quickstart">
       <div className="quickstart-orbit" aria-hidden="true"><span /><span /><span /></div>
-      <span className="eyebrow">YOUR NEXT PROJECT STARTS HERE</span>
-      <h2>Build something<br /><em>worth scrolling.</em></h2>
-      <p>Clone it. Break it. Make something we wish we had built.</p>
-      <div className="clone-command"><code><span>$</span> {cloneCommand}</code><CopyButton text={cloneCommand} label="Copy command" /></div>
-      <div className="quickstart-links"><a href="https://github.com/panxing318/aether-motion" target="_blank" rel="noreferrer">Star the project <ArrowUpRight size={17} /></a><a href="https://github.com/panxing318/aether-motion/blob/main/README.md">Read the docs <ArrowRight size={17} /></a></div>
+      <span className="eyebrow">{t('quick.eyebrow')}</span>
+      <h2>{t('quick.titleA')}<br /><em>{t('quick.titleB')}</em></h2>
+      <p>{t('quick.description')}</p>
+      <div className="clone-command"><code><span>$</span> {cloneCommand}</code><CopyButton text={cloneCommand} label="Copy command" copiedLabel={t('lab.copied')} /></div>
+      <div className="quickstart-links"><a href="https://github.com/panxing318/aether-motion" target="_blank" rel="noreferrer">{t('quick.repo')} <ArrowUpRight size={17} /></a><a href="https://github.com/panxing318/aether-motion/blob/main/README.md">{t('quick.docs')} <ArrowRight size={17} /></a></div>
     </section>
   );
 }
 
 export default function App() {
+  const { t } = useI18n();
   const [source, setSource] = useState<{ title: string; file: string; component: string; effect: string } | null>(null);
   return (
     <MotionProvider>
       <Header />
       <main>
         <Hero />
-        <div className="motion-marquee" aria-hidden="true"><div><span>100 GENERATIVE FX</span><i>✳</i><span>25 LIVE RENDERERS</span><i>✳</i><span>ZERO STOCK FOOTAGE</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i><span>100 GENERATIVE FX</span><i>✳</i><span>25 LIVE RENDERERS</span><i>✳</i><span>ZERO STOCK FOOTAGE</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i></div></div>
+        <div className="motion-marquee" aria-hidden="true"><div><span>200 GENERATIVE FX</span><i>✳</i><span>50 LIVE RENDERERS</span><i>✳</i><span>ZERO STOCK FOOTAGE</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i><span>200 GENERATIVE FX</span><i>✳</i><span>50 LIVE RENDERERS</span><i>✳</i><span>ZERO STOCK FOOTAGE</span><i>✳</i><span>MAKE IT YOURS</span><i>✳</i></div></div>
         <FxLab onOpenSource={setSource} />
         <Principles />
-        <div className="effects-header" id="effects"><span className="eyebrow">THE CORE / 08 PRIMITIVES</span><h2>Pick a direction.<br /><em>Take the code.</em></h2><p><Layers3 size={18} /> Every demo below includes its source.</p></div>
+        <div className="effects-header" id="effects"><span className="eyebrow">{t('core.eyebrow')} / 08</span><h2>{t('core.titleA')}<br /><em>{t('core.titleB')}</em></h2><p><Layers3 size={18} /> {t('core.description')}</p></div>
         <DemoSection id="aurora" index="01" eyebrow="WEBGL BACKGROUND" title="Atmosphere, on demand." description="A procedural aurora with pointer depth, layered noise and a subtle film finish. No video. No texture downloads." tags={['WebGL', 'GLSL', '< 8 KB']} code={auroraSource} codeTitle="AuroraBackground.tsx"><AuroraPlayground /></DemoSection>
         <DemoSection id="particles" index="02" eyebrow="3D PARTICLE SYSTEM" title="One field. Infinite forms." description="A deterministic Three.js point cloud that morphs between forms with spring-like pacing and pointer parallax." tags={['Three.js', 'Custom shaders', 'Interactive']} code={particleSource} codeTitle="ParticleField.tsx"><ParticlePlayground /></DemoSection>
         <DemoSection id="scroll-story" index="03" eyebrow="SCROLL CHOREOGRAPHY" title="Give visitors the timeline." description="A reversible, three-chapter object assembly. Scroll becomes the playhead; the story never traps the reader." tags={['Motion', 'useScroll', 'Reversible']} code={storySource} codeTitle="ScrollStory.tsx" wide><ScrollStory /></DemoSection>
@@ -99,7 +105,7 @@ export default function App() {
         <QuickStart />
       </main>
       <Footer />
-      <CodeDialog open={Boolean(source)} title={source ? `${source.title} — ${source.file}` : 'FX renderer'} code={rendererSource} onClose={() => setSource(null)} />
+      <CodeDialog open={Boolean(source)} title={source ? `${source.title} — ${source.file}` : 'FX renderer'} code={source?.file === 'advancedRenderers.ts' ? advancedRendererSource : rendererSource} onClose={() => setSource(null)} />
     </MotionProvider>
   );
 }

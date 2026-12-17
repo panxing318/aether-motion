@@ -16,7 +16,7 @@ export async function copyText(text: string) {
   field.remove();
 }
 
-export function CopyButton({ text, label = 'Copy' }: { text: string; label?: string }) {
+export function CopyButton({ text, label = 'Copy', copiedLabel = 'Copied' }: { text: string; label?: string; copiedLabel?: string }) {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -28,7 +28,7 @@ export function CopyButton({ text, label = 'Copy' }: { text: string; label?: str
   return (
     <button className="copy-button" type="button" onClick={() => void copyText(text).then(() => setCopied(true))}>
       {copied ? <Check size={15} /> : <Copy size={15} />}
-      <span>{copied ? 'Copied' : label}</span>
+      <span>{copied ? copiedLabel : label}</span>
     </button>
   );
 }

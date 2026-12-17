@@ -53,6 +53,20 @@ Sources:
 - https://aureliasites.com/templates
 - https://aureliasites.com/terms
 
+## Second-wave research — FX200
+
+The 0.3 expansion also reviewed Motion's public spring, gesture and scroll-linked animation guidance, the current GetLayers gallery, and the Codrops tutorial/playground indexes. These sources suggested directions such as velocity-aware physics, liquid metaballs, holographic cloth, dot globes, kinetic type, texture displacement, particle trails, PS1-style geometry and optical interference.
+
+Aether translates those broad techniques into independent Canvas algorithms. The second wave adds 25 renderer families and 100 presets; it does not reuse the referenced implementations. Reaction Field is explicitly reaction-inspired rather than a Gray–Scott simulator, and Voxel Cube uses original perspective projection rather than a copied 3D scene.
+
+Additional public references:
+
+- https://motion.dev/
+- https://motion.dev/docs/react
+- https://www.getlayers.ai/
+- https://www.codrops.com/codrops/category/tutorials/
+- https://www.codrops.com/codrops/category/playground/
+
 ## What is and is not included
 
 Aether contains **new implementations** of general interaction techniques: procedural gradients, point clouds, sticky scroll scenes, card fans, horizontal galleries, magnetic buttons, tilt cards and masked typography.

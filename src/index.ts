@@ -4,6 +4,8 @@ import './styles/fx.css';
 export { FxCanvas } from './components/lab/FxCanvas';
 export { fxCatalog, fxPalettes, getFxById } from './fx/catalog';
 export { prepareFxCanvas, renderers } from './fx/renderers';
+export { advancedRenderers } from './fx/advancedRenderers';
+export { createFxSnippet } from './fx/snippet';
 export type { FxCategory, FxDefinition, FxPalette, RendererId } from './fx/catalog';
 export type { FxRenderState } from './fx/renderers';
 

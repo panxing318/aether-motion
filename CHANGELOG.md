@@ -1,5 +1,23 @@
 # Changelog
 
+## 0.3.0 — 2026-12-17
+
+### Added
+
+- FX200 collection: 200 runnable presets and 50 original renderer families, with 40 effects in each category.
+- 25 new renderer families covering liquid optics, holographic cloth, dot globes, voxel scenes, neural pulses, kinetic typography, generative circuits, terrain, ocean, clouds and auroras.
+- English, 中文, 日本語 and Español interfaces with automatic browser-language detection and persistent selection.
+- One-click TSX snippets containing the current effect, palette, speed, intensity and density.
+- Core and advanced renderer source dialogs.
+- Space to pause and F to toggle fullscreen while the effect stage is focused.
+- Snippet-generation tests and expanded 200-effect catalog integrity tests.
+
+### Changed
+
+- Default stage now showcases the new real-time Voxel Cube renderer.
+- Preserved `#fx100` as a legacy anchor while introducing the `#fx200` lab URL.
+- Updated project metadata, research notes and documentation for the developer reference workflow.
+
 ## 0.2.0 — 2026-12-17
 
 ### Added

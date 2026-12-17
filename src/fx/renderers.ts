@@ -1,4 +1,5 @@
 import type { FxPalette, RendererId } from './catalog';
+import { advancedRenderers } from './advancedRenderers';
 
 export interface FxRenderState {
   variant: number;
@@ -611,10 +612,12 @@ const warpGrid: Renderer = (ctx, s, p) => {
   }
 };
 
-export const renderers: Record<RendererId, Renderer> = {
+const coreRenderers = {
   lenticular, iris, concave, loupe, chromatic,
   particleTeam, particleText, stipple, flowField, orbitSystem,
   vaporType, elasticType, textMorph, gravityType, asciiRipple,
   dither, infiniteGrid, halftone, swirlBlend, fractal,
   elasticReel, ripple, depthCard, blurredRays, warpGrid,
 };
+
+export const renderers = { ...coreRenderers, ...advancedRenderers } as Record<RendererId, Renderer>;
