@@ -1,3 +1,5 @@
+import { byId } from '../works';
+import { frame } from '../works/kit';
 import { fxPalettes } from '../art/palettes';
 import { drawGPU, gpuScenes } from '../art/gpu';
 import { galaxy, typeOrbit, array, dial, scope, moire, atlas, noise } from '../art/ink';
@@ -78,7 +80,9 @@ export function drawFrame(c: Context, p: Project, seconds: number, pointer = { x
       c.translate(pointer.x * 26, -pointer.y * 26);
       c.rotate(pointer.x * 0.12);
       c.lineCap = 'round';
-      if (p.id === 'solar-weave') weave(c, t + pointer.y * 0.4, p, Math.min(w, h) < 200);
+      const work = byId.get(p.id);
+      if (work) work.render(frame(c, p, t, pal));
+      else if (p.id === 'solar-weave') weave(c, t + pointer.y * 0.4, p, Math.min(w, h) < 200);
       else inks[p.id](c, t, p);
       c.restore();
     }

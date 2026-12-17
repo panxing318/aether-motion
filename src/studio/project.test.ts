@@ -5,7 +5,7 @@ import ts from 'typescript';
 
 describe('studio projects', () => {
   it('round-trips every gallery and studio scene', () => {
-    expect(new Set(scenes.map((s) => s.id)).size).toBe(12);
+    expect(new Set(scenes.map((s) => s.id)).size).toBe(80);
     for (const scene of scenes) {
       const p = projectFor(scene.id);
       expect(decodeProject(encodeProject(p))).toEqual(p);

@@ -1,6 +1,7 @@
+import { studies } from '../works';
 import { fxPalettes } from '../art/palettes';
 
-export const scenes = [
+const originals = [
   {
     id: 'prism-fold',
     name: 'Prism Fold',
@@ -86,7 +87,35 @@ export const scenes = [
     note: 'Seeded random paths build a fan of possible outcomes around a central trajectory.',
   },
 ];
-export const featured = scenes;
+const library = [...originals, ...studies];
+const opening = [
+  'black-hole',
+  'prism-fold',
+  'banner',
+  'medusa',
+  'heat-haze',
+  'lotus-engine',
+  'prism-ray',
+  'type-orbit',
+  'auroral',
+  'plasma-cell',
+  'tesseract',
+  'melt',
+  'saturn',
+  'kinetic-press',
+  'nautilus',
+  'trace',
+  'kalman',
+  'eventide',
+  'iris-lens',
+  'agent-tree',
+  'eclipse',
+  'silk-ridge',
+  'after-type',
+  'flux-knot',
+];
+export const featured = opening.map((id) => library.find((scene) => scene.id === id)!);
+export const scenes = [...featured, ...library.filter((s) => !opening.includes(s.id))];
 export const easings = ['Linear', 'Ease out', 'Ease in-out'] as const;
 export const formats = ['16:9', '1:1', '9:16'] as const;
 export function projectFor(id: string) {

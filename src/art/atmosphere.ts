@@ -75,3 +75,22 @@ void main(){
  }
  color=vec4(c+.024*(hash(gl_FragCoord.xy)-.5),1.);
 }`;
+
+export function atmosphere(body: string) {
+  return (
+    sky.slice(0, sky.indexOf('vec3 eclipse')) +
+    `
+ mat2 rot(float a){return mat2(cos(a),sin(a),-sin(a),cos(a));}
+ vec3 paint(vec2 p){
+   vec3 A=tint,B=accent;
+   float t=phase;
+   vec2 orbit=vec2(cos(t),sin(t));
+   ${body}
+ }
+ void main(){
+   vec2 p=(gl_FragCoord.xy-resolution*.5)/min(resolution.x,resolution.y);
+   vec3 c=paint(p-mouse*.05);
+   color=vec4(c+.023*(hash(gl_FragCoord.xy)-.5),1.);
+ }`
+  );
+}

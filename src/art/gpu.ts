@@ -1,9 +1,19 @@
+import { forms, surfaceBody, material } from '../works/forms';
+import { light } from '../works/light';
+import { atmosphere } from './atmosphere';
 import { vertex, fragment } from './surface';
 import { plane, sky } from './atmosphere';
 import type { Project } from '../studio/project';
 import { fxPalettes } from './palettes';
 
-export const gpuScenes = ['prism-fold', 'golden-hour', 'eclipse', 'silk-ridge'];
+export const gpuScenes = [
+  'prism-fold',
+  'golden-hour',
+  'eclipse',
+  'silk-ridge',
+  ...forms.map((s) => s[0]),
+  ...light.map((s) => s[0]),
+];
 const rgb = (hex: string) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
 
 function createEngine() {
@@ -15,7 +25,7 @@ function createEngine() {
   });
   if (!context) return null;
   const gl = context;
-  function pipeline(v: string, f: string, columns: number, rows: number, blades = false) {
+  function pipeline(v: string, f: string, columns: number, rows: number, blades = false, bands = 1) {
     const program = gl.createProgram()!;
     for (const [type, src] of [
       [gl.VERTEX_SHADER, v],
@@ -34,12 +44,20 @@ function createEngine() {
       throw Error(gl.getProgramInfoLog(program) ?? 'Link failed');
     const vao = gl.createVertexArray();
     gl.bindVertexArray(vao);
+    const span = (columns + 1) / bands;
     const coords = [],
       faces = [];
     for (let y = 0; y <= rows; y++)
       for (let x = 0; x <= columns; x++) {
-        coords.push(blades ? Math.floor(x / 11) + 0.001 + (0.998 * (x % 11)) / 10 : x / columns, y / rows);
-        if (x < columns && y < rows && (!blades || x % 11 !== 10)) {
+        coords.push(
+          blades
+            ? Math.floor(x / 11) + 0.001 + (0.998 * (x % 11)) / 10
+            : bands > 1
+              ? (Math.floor(x / span) + 0.0001 + (0.9998 * (x % span)) / (span - 1)) / bands
+              : x / columns,
+          y / rows,
+        );
+        if (x < columns && y < rows && (!blades || x % 11 !== 10) && (bands === 1 || x % span !== span - 1)) {
           const a = y * (columns + 1) + x,
             b = a + columns + 1;
           faces.push(a, a + 1, b, b, a + 1, b + 1);
@@ -91,6 +109,8 @@ function createEngine() {
   const background = pipeline(plane, sky, 1, 1);
   const surface = pipeline(vertex, fragment, 640, 100);
   const blades = pipeline(vertex, fragment, 703, 32, true);
+  let selected: ReturnType<typeof pipeline> | undefined;
+  let key = '';
   gl.enable(gl.DEPTH_TEST);
   canvas.addEventListener('webglcontextlost', () => {
     if (engine?.canvas === canvas) engine = undefined;
@@ -107,11 +127,27 @@ function createEngine() {
       }
       gl.viewport(0, 0, width, height);
       gl.clear(gl.DEPTH_BUFFER_BIT | gl.COLOR_BUFFER_BIT);
-      background.draw(p, t, mode, x, y);
+      if (mode > 4) {
+        const shader = light.find((s) => s[0] === p.id);
+        if (key !== p.id) {
+          selected?.dispose();
+          selected = undefined;
+          key = '';
+          if (shader) selected = pipeline(plane, atmosphere(shader[4]), 1, 1);
+          else {
+            const { vertex, bands } = surfaceBody(p.id);
+            selected = pipeline(vertex, material, bands === 1 ? 384 : bands * 48 - 1, 112, false, bands);
+          }
+          key = p.id;
+        }
+        if (!shader) background.draw(p, t, 0, x, y);
+        selected!.draw(p, t, mode, x, y);
+      } else background.draw(p, t, mode, x, y);
       if (mode <= 2) (mode === 1 ? surface : blades).draw(p, t, mode, x, y);
       c.drawImage(canvas, 0, 0);
     },
     dispose() {
+      selected?.dispose();
       background.dispose();
       surface.dispose();
       blades.dispose();

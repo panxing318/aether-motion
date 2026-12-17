@@ -9,3 +9,4 @@ coverage/
 Thumbs.db
 playwright-report/
 test-results/
+/public/player.js

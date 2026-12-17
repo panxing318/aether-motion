@@ -165,7 +165,7 @@ export function Showcase({
       >
         {scenes.map((s, i) => (
           <button key={s.id} aria-label={s.name} aria-pressed={i === index} onClick={() => select(s.id)}>
-            <img alt="" width="600" height="375" src={poster(s.id)} />
+            <img loading="lazy" alt="" width="600" height="375" src={poster(s.id)} />
             <span>{number(i)}</span>
           </button>
         ))}

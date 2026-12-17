@@ -646,3 +646,112 @@ input:disabled {
 .strip {
   position: relative;
 }
+
+.mast sup,
+.collection h2 small {
+  color: var(--accent);
+  font: 12px var(--font-mono);
+  letter-spacing: 0;
+  vertical-align: super;
+}
+.collection h2 small {
+  font-size: 16px;
+}
+.find {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 16px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 32px;
+  color: #ababba;
+}
+.find:focus-within {
+  border-color: var(--accent);
+}
+.find input {
+  color: white;
+  cursor: text;
+  outline: 0;
+  border: 0;
+  font-size: 14px;
+  background: none;
+  width: clamp(120px, 16vw, 300px);
+}
+.categories {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 26px;
+}
+.categories button {
+  padding: 9px 14px;
+  border-radius: 36px;
+  background: var(--panel);
+  font-size: 14px;
+  color: #dfdfe5;
+}
+.categories button:hover {
+  background: #27282c;
+}
+.categories button[aria-pressed='true'] {
+  background: var(--accent);
+  color: #181521;
+}
+.categories small {
+  font: 11px var(--font-mono);
+  opacity: 0.7;
+}
+.edit-tile {
+  position: absolute;
+  bottom: -6px;
+  right: 0;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line);
+  color: #aaaab8;
+  border-radius: 50%;
+}
+.edit-tile:hover {
+  background: white;
+  color: black;
+}
+.tile span {
+  padding-right: 37px;
+}
+@media (max-width: 760px) {
+  .mast sup {
+    display: none;
+  }
+  .collection .studio-title {
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .find {
+    order: 3;
+    width: 100%;
+    margin-top: 10px;
+  }
+  .find input {
+    width: 100%;
+  }
+  .categories {
+    gap: 6px;
+    margin-bottom: 18px;
+  }
+  .categories button {
+    padding: 8px 10px;
+    font-size: 12px;
+    gap: 5px;
+  }
+  .edit-tile {
+    width: 28px;
+    height: 28px;
+    bottom: -4px;
+  }
+  .tile span {
+    padding-right: 26px;
+  }
+}
