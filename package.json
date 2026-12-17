@@ -1,7 +1,7 @@
 {
   "name": "aether-motion",
-  "version": "0.3.0",
-  "description": "Twelve original motion studies in WebGL and Canvas. Remix light, type and geometry in your browser, export a clip or use the React source.",
+  "version": "0.4.0",
+  "description": "80 editable WebGL and Canvas animations for the browser. Remix motion, export standalone HTML or video, and build with React and TypeScript.",
   "license": "MIT",
   "author": "Muyan",
   "type": "module",
@@ -35,7 +35,12 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "render": "node scripts/render.mjs",
-    "test:scenes": "node scripts/check-scenes.mjs"
+    "test:scenes": "node scripts/check-scenes.mjs",
+    "posters": "node scripts/posters.mjs",
+    "player": "node scripts/player.mjs",
+    "predev": "npm run player",
+    "prebuild": "npm run player",
+    "catalog": "node scripts/catalog.mjs"
   },
   "peerDependencies": {
     "motion": ">=12.0.0",
@@ -58,6 +63,7 @@
     "@types/react-dom": "^19.1.9",
     "@types/three": "^0.180.0",
     "@vitejs/plugin-react": "^5.0.3",
+    "esbuild": "^0.27.7",
     "playwright-core": "^1.66.0",
     "tsup": "^8.5.0",
     "typescript": "~5.9.2",

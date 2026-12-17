@@ -29,7 +29,7 @@ import {
   type Project,
 } from './project';
 import { renderFile, download, type Output } from './export';
-import { useLabels } from './labels';
+import { useLabels, useCategories } from './labels';
 
 export function Studio({
   project: p,
@@ -52,6 +52,7 @@ export function Studio({
   const [error, fail] = useState(false);
   const [full, expand] = useState(false);
   const controller = useRef<AbortController | null>(null);
+  const groups = useCategories();
   const index = scenes.findIndex((s) => s.id === p.id);
 
   const supported = supportsScene(p.id);
@@ -212,7 +213,7 @@ export function Studio({
                 {l('Cancel', '取消', 'キャンセル', 'Cancelar')} · {busy}%
               </button>
             ) : (
-              (['GIF', 'PNG', ...(video ? ['Video'] : [])] as Output[]).map((kind) => (
+              (['HTML', 'GIF', 'PNG', ...(video ? ['Video'] : [])] as Output[]).map((kind) => (
                 <button disabled={!supported} key={kind} onClick={() => void save(kind)}>
                   <Download size={15} />
                   {kind === 'Video' ? l('Video', '视频', '動画', 'Vídeo') : kind}
@@ -255,10 +256,16 @@ export function Studio({
               value={p.id}
               onChange={(e) => select(e.target.value)}
             >
-              {scenes.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
+              {groups.map((g) => (
+                <optgroup key={g.name} label={g.name}>
+                  {scenes
+                    .filter((s) => g.kinds.includes(s.kind))
+                    .map((s) => (
+                      <option key={s.id} value={s.id}>
+                        {s.name}
+                      </option>
+                    ))}
+                </optgroup>
               ))}
             </select>
             <button
@@ -351,14 +358,14 @@ export function Studio({
               />
             </label>
           )}
-          {p.id === 'type-orbit' && (
+          {scenes[index].kind === 'Typography' && p.id !== 'pulse-count' && (
             <label>
-              {l('Ring text', '环绕文字', 'リング文字', 'Texto del anillo')}
+              {l('Artwork text', '作品文字', '作品の文字', 'Texto de la obra')}
               <input
-                aria-label={l('Ring text', '环绕文字', 'リング文字', 'Texto del anillo')}
+                aria-label={l('Artwork text', '作品文字', '作品の文字', 'Texto de la obra')}
                 maxLength={32}
                 value={p.word}
-                placeholder="AETHER / MOTION /"
+                placeholder={scenes[index].name}
                 onChange={(e) => patch({ word: e.target.value })}
               />
             </label>

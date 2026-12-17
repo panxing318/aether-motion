@@ -36,3 +36,11 @@ Do not submit copied commercial templates, prompt packs, videos, frame sequences
 ## Pull requests
 
 Explain the user-facing change, how you tested it and any performance or accessibility trade-offs. Include a short screen recording for visual effects when practical. A maintainer may ask for a smaller scope before merging.
+
+## Add a scene
+
+1. Pick a renderer. For a procedural Canvas scene, add a typed `Work` to the corresponding module in [src/works](src/works). The origin is the frame center. The shorter edge is 1080 drawing units. Use `f.t` for radians and `f.u` for cycle progress. Derive randomness from stable seeds.
+2. For a GPU scene, supply the surface function in [forms.ts](src/works/forms.ts) or the fragment body in [light.ts](src/works/light.ts). Test with the WebGL 2 context and preview fallback.
+3. Keep IDs stable and unique. Describe the visual technique in the note. If adding a group, update the category labels and the source mapping in `scripts/catalog.mjs`.
+4. Run `npm run posters -- your-id` and `npm run catalog`. Review the inserted preview, source link and Studio URL. Update the expected collection size in the project test and both READMEs.
+5. Run the checks above and `npm run test:scenes` with Chrome. Run `npm run player` to refresh offline exports if you change renderer code while the dev server is running.

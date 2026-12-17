@@ -1,7 +1,8 @@
+import { standalone } from './standalone';
 import { drawFrame } from './draw';
 import type { Project } from './project';
 
-export type Output = 'PNG' | 'GIF' | 'Video';
+export type Output = 'HTML' | 'PNG' | 'GIF' | 'Video';
 export function dimensions(format: number, long: number) {
   const short = Math.round((long * 9) / 16);
   return format === 0 ? [long, short] : format === 1 ? [long, long] : [short, long];
@@ -66,6 +67,11 @@ export async function renderFile(
   signal: AbortSignal,
   report: (n: number) => void,
 ) {
+  if (kind === 'HTML') {
+    const result = await fetch(import.meta.env.BASE_URL + 'player.js', { signal });
+    if (!result.ok) throw Error('Player unavailable');
+    return new Blob([standalone(project, await result.text())], { type: 'text/html' });
+  }
   const canvas = document.createElement('canvas');
   const [w, h] = dimensions(project.format, kind === 'GIF' ? 640 : kind === 'PNG' ? 1920 : 1280);
   canvas.width = w;

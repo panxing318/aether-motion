@@ -10,10 +10,10 @@ const kind = extname(output || '')
   .toUpperCase();
 if (
   !input ||
-  (input !== '--list' && (!['PNG', 'GIF', 'MP4', 'WEBM'].includes(kind) || !Number.isFinite(+at)))
+  (input !== '--list' && (!['HTML', 'PNG', 'GIF', 'MP4', 'WEBM'].includes(kind) || !Number.isFinite(+at)))
 ) {
   console.error(
-    'npm run render -- <scene-id | "share URL"> <output.png|gif|mp4|webm> [seconds]\nnpm run render -- --list',
+    'npm run render -- <scene-id | "share URL"> <output.html|png|gif|mp4|webm> [seconds]\nnpm run render -- --list',
   );
   process.exit(1);
 }
@@ -22,6 +22,7 @@ if (
 const hash = input.includes('#')
   ? input.slice(input.indexOf('#'))
   : '#studio?id=' + encodeURIComponent(input);
+if (kind === 'HTML') await import('./player.mjs');
 const server = await createServer({
   base: '/',
   server: { host: '127.0.0.1', port: 0, open: false },
@@ -50,7 +51,7 @@ try {
         if (at < 0 || at > p.duration) throw Error('Time is outside the scene.');
         const blob = await renderFile(
           p,
-          ['PNG', 'GIF'].includes(kind) ? kind : 'Video',
+          ['HTML', 'PNG', 'GIF'].includes(kind) ? kind : 'Video',
           at,
           new AbortController().signal,
           () => {},

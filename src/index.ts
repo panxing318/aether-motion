@@ -15,3 +15,6 @@ export { MotionScene, type MotionSceneProps } from './studio/MotionScene';
 export { drawFrame } from './studio/draw';
 export { scenes, featured, decodeProject, encodeProject, projectFor, type Project } from './studio/project';
 export { fxPalettes, type FxPalette } from './art/palettes';
+export { drawAgentTrace } from './works/trace';
+export { sampleTrace, type TraceSpan } from './works/agents';
+export * as models from './works/models';

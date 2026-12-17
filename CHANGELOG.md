@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased
+## 0.4.0
+
+- Add 68 new works including procedural sculptures, optical shaders, projected particles, kinetic type, mathematical models, physical systems and agent diagrams.
+- Search and filter 80 works, open an editor directly and browse the [source index](docs/catalog.md).
+- Export a self-contained HTML player from Studio or the CLI.
+- Expose `drawAgentTrace`, `sampleTrace`, `TraceSpan` and `models`.
+- Add poster generation, a public JSON catalog and checks for duplicate frames and stale metadata.
+
+## 0.3.0
 
 - Replace FX200 with twelve original interactive works and a full-window showcase.
 - Add four WebGL 2 works, motion previews, favorites, per-scene editing and scene-specific controls.

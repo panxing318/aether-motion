@@ -2,11 +2,13 @@
 
 ## Project intent
 
-Aether Motion is a source-first collection of cinematic React primitives. Keep the collection small, distinctive and reusable. Do not add filler variants.
+Aether Motion is a source-first collection of cinematic React primitives. Each scene should have a distinct technique and a reusable renderer. Do not add filler variants.
 
 ## Required checks
 
 Run `npm run typecheck`, `npm test`, `npm run build`, and `npm run build:lib` after code changes.
+
+Run `npm run catalog` after metadata edits and `npm run posters -- <id>` after visual edits. Check `npm run test:scenes` in Chrome before submitting renderer changes. The local JSON index is `public/scenes.json`.
 
 ## Motion rules
 

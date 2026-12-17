@@ -1,22 +1,20 @@
 # Aether Motion
 
-**Twelve interactive studies in light, type and geometry.** Turn a fold of iridescent metal, bend a solar corona or wrap your own words around a spinning cylinder. Each work runs in your browser and opens in an editor.
+**80 editable animations, one browser studio.** Type a headline into a moving poster, steer the glints on a 3D sculpture or replay a parallel agent trace. Export a single offline HTML file, render a clip or use the TypeScript source.
 
-[Enter the showcase](https://panxing318.github.io/aether-motion/) · [Browse all twelve](https://panxing318.github.io/aether-motion/#collection) · [Open Studio](https://panxing318.github.io/aether-motion/#studio) · [简体中文](README.zh-CN.md)
+[Open Studio](https://panxing318.github.io/aether-motion/#studio?id=banner&word=HELLO) · [Explore 80 works](https://panxing318.github.io/aether-motion/#collection) · [Source index](docs/catalog.md) · [简体中文](README.zh-CN.md)
 
-[![Prism Fold • a rippling iridescent surface rendered by Aether Motion](docs/assets/prism.gif)](https://panxing318.github.io/aether-motion/#studio?id=prism-fold&duration=4)
+[![Six live renders of light, typography, particles and geometry](docs/assets/reel.gif)](https://panxing318.github.io/aether-motion/)
 
-*Prism Fold · WebGL 2 · [Remix the four-second loop](https://panxing318.github.io/aether-motion/#studio?id=prism-fold&duration=4)*
+## Choose a scene
 
-## Pick a starting point
-
-| [Totality](https://panxing318.github.io/aether-motion/#studio?id=eclipse) | [Blue Hour](https://panxing318.github.io/aether-motion/#studio?id=silk-ridge) | [Type Orbit](https://panxing318.github.io/aether-motion/#studio?id=type-orbit&word=AETHER) |
+| [Lotus Engine](https://panxing318.github.io/aether-motion/#studio?id=lotus-engine) | [Dune Sea](https://panxing318.github.io/aether-motion/#studio?id=heat-haze) | [Medusa](https://panxing318.github.io/aether-motion/#studio?id=medusa) |
 | --- | --- | --- |
-| [![Orange solar corona](public/art/eclipse.jpg)](https://panxing318.github.io/aether-motion/#studio?id=eclipse) | [![Blue ridgelines](public/art/silk-ridge.jpg)](https://panxing318.github.io/aether-motion/#studio?id=silk-ridge) | [![Kinetic type](public/art/type-orbit.jpg)](https://panxing318.github.io/aether-motion/#studio?id=type-orbit) |
-| Move the light behind the disc. | Change the spacing of the threads. | Set the ring text to your name. |
-| [**Gilded**](https://panxing318.github.io/aether-motion/#studio?id=golden-hour) | [**Star Forge**](https://panxing318.github.io/aether-motion/#studio?id=blue-orbit) | [**Echo Array**](https://panxing318.github.io/aether-motion/#studio?id=echo-array) |
-| [![Metallic vanes](public/art/golden-hour.jpg)](https://panxing318.github.io/aether-motion/#studio?id=golden-hour) | [![Spiral galaxy](public/art/blue-orbit.jpg)](https://panxing318.github.io/aether-motion/#studio?id=blue-orbit) | [![Isometric tiles](public/art/echo-array.jpg)](https://panxing318.github.io/aether-motion/#studio?id=echo-array) |
-| Twist a sequence of 64 vanes. | Change the density of the spiral arms. | Send a wave across a field of tiles. |
+| [![Lotus Engine](public/art/lotus-engine.jpg)](https://panxing318.github.io/aether-motion/#studio?id=lotus-engine) | [![Dune Sea](public/art/heat-haze.jpg)](https://panxing318.github.io/aether-motion/#studio?id=heat-haze) | [![Medusa](public/art/medusa.jpg)](https://panxing318.github.io/aether-motion/#studio?id=medusa) |
+| [Scanline](https://panxing318.github.io/aether-motion/#studio?id=type-scan) | [Fourth Axis](https://panxing318.github.io/aether-motion/#studio?id=tesseract) | [Delegation](https://panxing318.github.io/aether-motion/#studio?id=agent-tree) |
+| [![Scanline](public/art/type-scan.jpg)](https://panxing318.github.io/aether-motion/#studio?id=type-scan) | [![Fourth Axis](public/art/tesseract.jpg)](https://panxing318.github.io/aether-motion/#studio?id=tesseract) | [![Delegation](public/art/agent-tree.jpg)](https://panxing318.github.io/aether-motion/#studio?id=agent-tree) |
+| [Signal Recovery](https://panxing318.github.io/aether-motion/#studio?id=kalman) | [Petrol](https://panxing318.github.io/aether-motion/#studio?id=melt) | [Cassini](https://panxing318.github.io/aether-motion/#studio?id=saturn) |
+| [![Signal Recovery](public/art/kalman.jpg)](https://panxing318.github.io/aether-motion/#studio?id=kalman) | [![Petrol](public/art/melt.jpg)](https://panxing318.github.io/aether-motion/#studio?id=melt) | [![Cassini](public/art/saturn.jpg)](https://panxing318.github.io/aether-motion/#studio?id=saturn) |
 
 **Showcase** supports arrow keys, Space to pause, F to expand and Esc to return. Drag the thin playback bar to inspect a frame. Save favorites in the collection. Reduced motion starts playback paused.
 
@@ -24,11 +22,12 @@
 
 | Output | Long edge | Timing |
 | --- | ---: | --- |
+| HTML | Responsive | Standalone player with play and pause, no network requests |
 | PNG | 1920 px | Current playhead |
 | GIF | 640 px | Full clip at 15 fps |
 | MP4 or WebM | 1280 px | Real-time capture, browser-dependent codec and frame rate |
 
-Keep the tab visible during export. Pointer movement is for preview only. Fractional speeds and number resets can make loop cuts visible. Prism Fold, Totality, Blue Hour and Gilded need WebGL 2 for playback and export. The other eight works use Canvas 2D.
+Keep the tab visible during export. Pointer movement is for preview only. Fractional speeds and number resets can make loop cuts visible. 24 works need WebGL 2. The other 56 use Canvas 2D. See the [scene index](docs/catalog.md) for GPU requirements and direct source links. The model studies use synthetic data. Agent diagrams illustrate execution and require no AI service.
 
 ## Run locally
 
@@ -47,10 +46,13 @@ Install Google Chrome or point `CHROME_PATH` to Chromium. Pass a scene ID, fragm
 
 ```sh
 npm run render -- --list
-npm run render -- prism-fold still.png 1.5
+npm run render -- medusa animation.html
+npm run render -- black-hole still.png 1.5
 npm run render -- '#studio?id=prism-fold&duration=4' prism.gif
 npm run render -- '#studio?id=type-orbit&word=HELLO&format=2&duration=4' type.mp4
 ```
+
+The [JSON manifest](https://panxing318.github.io/aether-motion/scenes.json) includes IDs, previews, renderer requirements, Studio URLs and source links. Use it to build a picker or give an agent the actual scene inventory.
 
 ### Use a scene in React
 
@@ -60,7 +62,7 @@ Save this as `src/Poster.tsx` in the checkout.
 import { MotionScene } from './studio/MotionScene';
 import { projectFor } from './studio/project';
 
-const project = { ...projectFor('type-orbit'), word: 'HELLO', format: 2 };
+const project = { ...projectFor('banner'), word: 'HELLO', format: 2 };
 
 export function Poster() {
   return <MotionScene project={project} />;
@@ -68,6 +70,22 @@ export function Poster() {
 ```
 
 Use `playing={false}` with `time={1.5}` for a specific frame. [Project settings](src/studio/project.ts), [shaders and Canvas drawing](src/art), and the [React library entry point](src/index.ts) are available in the repository.
+
+### Visualize your own timing data
+
+Draw a frame at 180 ms with two parallel tasks. Use the same time unit for all timestamps. Supply a label per lane and use zero-based lanes from 0 through 15.
+
+```ts
+import { drawAgentTrace } from './src/index';
+
+const canvas = document.querySelector('canvas')!;
+drawAgentTrace(canvas.getContext('2d')!, [
+  { name: 'Search', start: 0, end: 230, lane: 0 },
+  { name: 'Read', start: 90, end: 350, lane: 1 },
+], 180);
+```
+
+Call it with a new playhead time to animate or seek. See [the ten educational model functions](src/works/models.ts) and [their tests](src/works/models.test.ts) for numerical examples. Run `npm run build:lib` for ESM, CommonJS and TypeScript declarations. To use a local build in another project, run `npm pack` here and install the resulting tarball there.
 
 ## Checks and migration
 
