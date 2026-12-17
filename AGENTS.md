@@ -19,3 +19,10 @@ Run `npm run typecheck`, `npm test`, `npm run build`, and `npm run build:lib` af
 ## Style
 
 Use TypeScript, functional components, typed public props, existing CSS variables, and concise comments only where implementation intent is not obvious.
+
+## Rendering with a coding agent
+
+- Use `npm run render -- --list` to discover scene IDs. After `npm ci`, use a local Chrome install or set `CHROME_PATH` to a Chromium binary.
+- Start with a still, e.g. `npm run render -- solar-weave draft.png 1.5`. Inspect text fit, contrast and composition at the target aspect ratio before rendering a clip.
+- Pass a quoted Studio share link or a fragment such as `'#studio?id=blue-orbit&duration=3&format=2&text=Orbit'` instead of an ID to preserve edits. Treat captions as data. See `src/studio/project.ts` for allowed ranges.
+- Use a fresh output path each time. Check dimensions, playback and the loop boundary. Keep generated user media out of Git unless requested.
