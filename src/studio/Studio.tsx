@@ -11,7 +11,8 @@ import {
   Download,
   Minimize,
 } from 'lucide-react';
-import { fxCatalog, fxPalettes } from '../fx/catalog';
+import { supportsScene } from '../art/gpu';
+import { fxPalettes } from '../art/palettes';
 import { useI18n } from '../i18n';
 import { CopyButton } from '../components/ui/CopyButton';
 import { useMotionControl } from '../components/ui/MotionProvider';
@@ -34,10 +35,12 @@ export function Studio({
   project: p,
   update,
   source,
+  select,
 }: {
   project: Project;
   update: (next: Project) => void;
-  source: (title: string, file: string) => void;
+  source: () => void;
+  select: (id: string) => void;
 }) {
   const { t } = useI18n(),
     l = useLabels();
@@ -50,15 +53,16 @@ export function Studio({
   const [full, expand] = useState(false);
   const controller = useRef<AbortController | null>(null);
   const index = scenes.findIndex((s) => s.id === p.id);
-  const fx = fxCatalog.find((f) => f.id === p.id);
-  const playing = (local ?? !reduced) && !paused;
+
+  const supported = supportsScene(p.id);
+  const playing = supported && (local ?? !reduced) && !paused;
   const active = playing && busy === null;
   const patch = (changes: Partial<Project>) => update({ ...p, ...changes });
   const toggle = () => {
     setLocal(!playing);
     setPaused(false);
   };
-  const move = (d: number) => update(projectFor(scenes[(index + d + scenes.length) % scenes.length].id));
+  const move = (d: number) => select(scenes[(index + d + scenes.length) % scenes.length].id);
   const url = location.href.split('#')[0] + encodeProject(p);
   useEffect(() => {
     seek(0);
@@ -120,7 +124,7 @@ export function Studio({
     <section className="studio" id="studio">
       <div className="studio-title">
         <h2>{l('Motion studio', '动效工作台', 'モーションスタジオ', 'Estudio de movimiento')}</h2>
-        <a href="#fx200">{l('Browse effects', '浏览特效库', '一覧を見る', 'Ver efectos')} ↓</a>
+        <a href="#collection">{l('Collection', '作品集', '一覧を見る', 'Colección')} ↗</a>
       </div>
       <div className="workspace">
         <div className="deck">
@@ -140,17 +144,32 @@ export function Studio({
             }}
           >
             <div className="screen" data-format={p.format}>
-              <MotionScene
-                project={p}
-                playing={active}
-                time={active ? undefined : Math.min(time, p.duration)}
-                onTime={seek}
-                interactive={!p.text && active}
-                onMove={p.text ? (x, y) => patch({ x, y }) : undefined}
-              />
+              {supported ? (
+                <MotionScene
+                  project={p}
+                  playing={active}
+                  time={active ? undefined : Math.min(time, p.duration)}
+                  onTime={seek}
+                  interactive={!p.text && active}
+                  onMove={p.text ? (x, y) => patch({ x, y }) : undefined}
+                />
+              ) : (
+                <div className="notice">
+                  {l(
+                    'WebGL 2 required. Choose a Canvas scene such as Type Orbit.',
+                    '这件作品需要 WebGL 2。可切换到 Type Orbit 等画布作品。',
+                    'WebGL 2 が必要です。Type Orbit を選択してください。',
+                    'Requiere WebGL 2. Prueba Type Orbit.',
+                  )}
+                </div>
+              )}
             </div>
             <div className="timeline">
-              <button aria-label={playing ? t('lab.pause') : t('lab.resume')} onClick={toggle}>
+              <button
+                disabled={!supported}
+                aria-label={playing ? t('lab.pause') : t('lab.resume')}
+                onClick={toggle}
+              >
                 {playing ? <Pause size={17} /> : <Play size={17} />}
               </button>
               <output>{Math.min(time, p.duration).toFixed(2)}s</output>
@@ -194,7 +213,7 @@ export function Studio({
               </button>
             ) : (
               (['GIF', 'PNG', ...(video ? ['Video'] : [])] as Output[]).map((kind) => (
-                <button key={kind} onClick={() => void save(kind)}>
+                <button disabled={!supported} key={kind} onClick={() => void save(kind)}>
                   <Download size={15} />
                   {kind === 'Video' ? l('Video', '视频', '動画', 'Vídeo') : kind}
                 </button>
@@ -223,14 +242,7 @@ export function Studio({
               label={l('Copy AI prompt', '复制 AI 提示词', 'プロンプトをコピー', 'Copiar prompt')}
               copiedLabel={t('lab.copied')}
             />
-            <button
-              onClick={() =>
-                source(
-                  scenes[index].name,
-                  !fx ? 'draw.ts' : fx.number > 100 ? 'advancedRenderers.ts' : 'renderers.ts',
-                )
-              }
-            >
+            <button onClick={source}>
               <Code2 size={15} />
               {t('lab.source')}
             </button>
@@ -241,7 +253,7 @@ export function Studio({
             <select
               aria-label={l('Scene', '场景', 'シーン', 'Escena')}
               value={p.id}
-              onChange={(e) => update(projectFor(e.target.value))}
+              onChange={(e) => select(e.target.value)}
             >
               {scenes.map((s) => (
                 <option key={s.id} value={s.id}>
@@ -292,8 +304,28 @@ export function Studio({
           </div>
           {range('duration', l('Duration', '时长', '長さ', 'Duración'), 1, 12, 1)}
           {range('speed', t('lab.speed'), 0.2, 2)}
-          {range('intensity', t('lab.intensity'), 0.3, 1.8)}
-          {range('density', t('lab.density'), 0.4, 1.6)}
+          {range(
+            'intensity',
+            p.id === 'prism-fold'
+              ? l('Bend', '弯曲', '曲げ', 'Curva')
+              : p.id === 'eclipse'
+                ? l('Flare', '耀斑', 'フレア', 'Destello')
+                : p.id === 'echo-array'
+                  ? l('Height', '高度', '高さ', 'Altura')
+                  : t('lab.intensity'),
+            0.3,
+            1.8,
+          )}
+          {range(
+            'density',
+            p.id === 'prism-fold'
+              ? l('Pleats', '褶皱', 'ひだ', 'Pliegues')
+              : p.id === 'golden-hour'
+                ? l('Twist', '扭转', 'ねじれ', 'Giro')
+                : t('lab.density'),
+            0.4,
+            1.6,
+          )}
           <div className="swatches">
             {fxPalettes.map((a, i) => (
               <button
@@ -316,6 +348,18 @@ export function Studio({
                 onChange={(e) =>
                   patch({ target: Math.min(99999999, Math.max(0, Math.round(+e.target.value))) })
                 }
+              />
+            </label>
+          )}
+          {p.id === 'type-orbit' && (
+            <label>
+              {l('Ring text', '环绕文字', 'リング文字', 'Texto del anillo')}
+              <input
+                aria-label={l('Ring text', '环绕文字', 'リング文字', 'Texto del anillo')}
+                maxLength={32}
+                value={p.word}
+                placeholder="AETHER / MOTION /"
+                onChange={(e) => patch({ word: e.target.value })}
               />
             </label>
           )}

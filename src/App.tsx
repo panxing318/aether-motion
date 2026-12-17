@@ -1,236 +1,214 @@
-import { Studio } from './studio/Studio';
-import { decodeProject, projectFor } from './studio/project';
-import studioSource from './studio/draw.ts?raw';
-import { Showcase } from './studio/Showcase';
-import { ArrowRight, ArrowUpRight, Box, Gauge, Layers3, ShieldCheck } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import auroraSource from './components/effects/AuroraBackground.tsx?raw';
-import { CardCascade } from './components/effects/CardCascade';
-import cascadeSource from './components/effects/CardCascade.tsx?raw';
-import { HorizontalGallery } from './components/effects/HorizontalGallery';
-import gallerySource from './components/effects/HorizontalGallery.tsx?raw';
-import magneticSource from './components/effects/MagneticButton.tsx?raw';
-import particleSource from './components/effects/ParticleField.tsx?raw';
-import { ScrollStory } from './components/effects/ScrollStory';
-import storySource from './components/effects/ScrollStory.tsx?raw';
-import splitSource from './components/effects/SplitText.tsx?raw';
-import tiltSource from './components/effects/TiltCard.tsx?raw';
-import { TiltCard } from './components/effects/TiltCard';
-import { AuroraPlayground } from './components/ui/AuroraPlayground';
-import { FxLab } from './components/lab/FxLab';
-import { CodeDialog } from './components/ui/CodeDialog';
-import rendererSource from './fx/renderers.ts?raw';
-import advancedRendererSource from './fx/advancedRenderers.ts?raw';
-import { useI18n } from './i18n';
-import { Footer, Header } from './components/ui/Chrome';
-import { CopyButton } from './components/ui/CopyButton';
-import { DemoSection } from './components/ui/DemoSection';
-import { MicroShowcase } from './components/ui/MicroShowcase';
+import { motion } from 'motion/react';
+import { ArrowUpRight, Globe2, Github, Heart } from 'lucide-react';
 import { MotionProvider } from './components/ui/MotionProvider';
-import { ParticlePlayground } from './components/ui/ParticlePlayground';
+import { CodeDialog } from './components/ui/CodeDialog';
+import { languages, useI18n } from './i18n';
+import { Studio } from './studio/Studio';
+import { Showcase, poster, number } from './studio/Showcase';
+import { useLabels } from './studio/labels';
+import { projectFor, decodeProject, scenes, type Project } from './studio/project';
+import { MotionScene } from './studio/MotionScene';
+import { useMediaQuery } from './hooks/useMediaQuery';
+import { gpuScenes, supportsScene } from './art/gpu';
+import mesh from './art/surface.ts?raw';
+import sky from './art/atmosphere.ts?raw';
+import ink from './art/ink.ts?raw';
+import draw from './studio/draw.ts?raw';
 
-const cloneCommand = 'git clone https://github.com/panxing318/aether-motion.git';
-
-function Principles() {
-  const { t } = useI18n();
-  const cards = [
-    { icon: Gauge, index: '01', title: t('principle.one.title'), copy: t('principle.one.body') },
-    { icon: ShieldCheck, index: '02', title: t('principle.two.title'), copy: t('principle.two.body') },
-    { icon: Box, index: '03', title: t('principle.three.title'), copy: t('principle.three.body') },
-  ];
-  return (
-    <section className="principles" id="principles">
-      <div className="principles-heading">
-        <span className="eyebrow">{t('principles.eyebrow')}</span>
-        <h2>
-          {t('principles.titleA')}
-          <br />
-          <em>{t('principles.titleB')}</em>
-        </h2>
-        <p>{t('principles.description')}</p>
-      </div>
-      <div className="principle-grid">
-        {cards.map(({ icon: Icon, ...card }) => (
-          <TiltCard key={card.index} className="principle-card" intensity={5}>
-            <div className="principle-card-top">
-              <span>{card.index}</span>
-              <Icon size={23} />
-            </div>
-            <h3>{card.title}</h3>
-            <p>{card.copy}</p>
-            <ArrowUpRight className="principle-arrow" size={20} />
-          </TiltCard>
-        ))}
-      </div>
-    </section>
-  );
-}
-
-function QuickStart() {
-  const { t } = useI18n();
-  return (
-    <section className="quickstart" id="quickstart">
-      <div className="quickstart-orbit" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-      <span className="eyebrow">{t('quick.eyebrow')}</span>
-      <h2>
-        {t('quick.titleA')}
-        <br />
-        <em>{t('quick.titleB')}</em>
-      </h2>
-      <p>{t('quick.description')}</p>
-      <div className="clone-command">
-        <code>
-          <span>$</span> {cloneCommand}
-        </code>
-        <CopyButton text={cloneCommand} label="Copy command" copiedLabel={t('lab.copied')} />
-      </div>
-      <div className="quickstart-links">
-        <a href="https://github.com/panxing318/aether-motion" target="_blank" rel="noreferrer">
-          {t('quick.repo')} <ArrowUpRight size={17} />
-        </a>
-        <a href="https://github.com/panxing318/aether-motion/blob/main/README.md">
-          {t('quick.docs')} <ArrowRight size={17} />
-        </a>
-      </div>
-    </section>
-  );
+function route() {
+  const hash = location.hash.split('?')[0];
+  if (hash === '#studio') return 'studio';
+  if (['#collection', '#fx200', '#fx100', '#effects'].includes(hash)) return 'collection';
+  return 'showcase';
 }
 
 export default function App() {
-  const { t } = useI18n();
-  const [project, update] = useState(() => decodeProject(location.hash) ?? projectFor('solar-weave'));
-  const open = (id: string) => {
-    update(projectFor(id));
-    if (location.hash !== '#studio') location.hash = 'studio';
-    document.getElementById('studio')?.scrollIntoView();
-  };
-  useEffect(() => {
-    function visit() {
-      const shared = decodeProject(location.hash);
-      if (shared) {
-        update(shared);
-        document.getElementById('studio')?.scrollIntoView({ behavior: 'instant' });
-      } else if (location.hash) {
-        document.getElementById(location.hash.slice(1))?.scrollIntoView();
-      }
+  const { language, setLanguage, t } = useI18n(),
+    l = useLabels();
+  const [page, setPage] = useState(route);
+  const [id, setId] = useState(() => decodeProject(location.hash)?.id ?? scenes[0].id);
+  const [edits, save] = useState<Record<string, Project>>({});
+  const [preview, hover] = useState('');
+  const motionHover = useMediaQuery('(hover:hover) and (prefers-reduced-motion:no-preference)');
+  const [invalid, flag] = useState(false);
+  const [source, inspect] = useState(false);
+  const [onlySaved, filter] = useState(false);
+  const [saved, setSaved] = useState<string[]>(() => {
+    try {
+      const ids = JSON.parse(localStorage.getItem('aether-collection') || '[]');
+      return Array.isArray(ids) ? ids : [];
+    } catch {
+      return [];
     }
+  });
+  const toggle = (key: string) => {
+    const next = saved.includes(key) ? saved.filter((s) => s !== key) : [...saved, key];
+    setSaved(next);
+    try {
+      localStorage.setItem('aether-collection', JSON.stringify(next));
+    } catch {
+      /* private mode */
+    }
+  };
+  const select = (key: string) => setId(key);
+  const update = (p: Project) => save((current) => ({ ...current, [p.id]: p }));
+  const open = (key: string) => {
+    select(key);
+    location.hash = 'showcase';
+  };
+  const current = edits[id] ?? projectFor(id);
+  const nav = [
+    ['showcase', l('Showcase', '放映厅', 'ショーケース', 'Galería')],
+    ['collection', l('Collection', '作品集', 'コレクション', 'Colección')],
+    ['studio', l('Studio', '工作台', 'スタジオ', 'Estudio')],
+  ];
+  useEffect(() => {
+    const visit = () => {
+      const shared = decodeProject(location.hash);
+      flag(!shared && location.hash.startsWith('#studio?'));
+      if (shared) {
+        select(shared.id);
+        update(shared);
+      } else if (location.hash.startsWith('#studio?')) setPage('collection');
+      if (!location.hash.startsWith('#studio?') || shared) setPage(route());
+      inspect(false);
+      hover('');
+      window.scrollTo(0, 0);
+    };
     visit();
     window.addEventListener('hashchange', visit);
     return () => window.removeEventListener('hashchange', visit);
   }, []);
-  const [source, setSource] = useState<{ title: string; file: string } | null>(null);
+  const active = scenes.find((s) => s.id === id)!;
   return (
     <MotionProvider>
-      <Header />
-      <main>
-        <Showcase open={open} />
-        <Studio project={project} update={update} source={(title, file) => setSource({ title, file })} />
-        <FxLab selected={project} open={open} />
-        <Principles />
-        <div className="effects-header" id="effects">
-          <span className="eyebrow">{t('core.eyebrow')} / 08</span>
-          <h2>
-            {t('core.titleA')}
-            <br />
-            <em>{t('core.titleB')}</em>
-          </h2>
-          <p>
-            <Layers3 size={18} /> {t('core.description')}
-          </p>
+      <header className="mast">
+        <a href="#showcase" className="brand">
+          <img width="36" height="36" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" />
+          Aether Motion
+        </a>
+        <nav>
+          {nav.map(([key, label]) => (
+            <a key={key} href={'#' + key} aria-current={key === page ? 'page' : undefined}>
+              {label}
+              {key === page && (
+                <motion.i layoutId="underline" transition={{ type: 'spring', stiffness: 450, damping: 36 }} />
+              )}
+            </a>
+          ))}
+        </nav>
+        <div className="tools">
+          <label>
+            <Globe2 size={16} />
+            <select
+              aria-label={t('language')}
+              value={language}
+              onChange={(e) => setLanguage(e.target.value as typeof language)}
+            >
+              {languages.map((item) => (
+                <option value={item.id} key={item.id}>
+                  {item.label}
+                </option>
+              ))}
+            </select>
+          </label>
+          <a href="https://github.com/panxing318/aether-motion" target="_blank" rel="noreferrer">
+            <Github size={17} /> GitHub
+            <ArrowUpRight size={14} />
+          </a>
         </div>
-        <DemoSection
-          id="aurora"
-          index="01"
-          eyebrow="WEBGL BACKGROUND"
-          title="Atmosphere, on demand."
-          description="A procedural aurora with pointer depth, layered noise and a subtle film finish. No video. No texture downloads."
-          tags={['WebGL', 'GLSL', '< 8 KB']}
-          code={auroraSource}
-          codeTitle="AuroraBackground.tsx"
-        >
-          <AuroraPlayground />
-        </DemoSection>
-        <DemoSection
-          id="particles"
-          index="02"
-          eyebrow="3D PARTICLE SYSTEM"
-          title="One field. Infinite forms."
-          description="A deterministic Three.js point cloud that morphs between forms with spring-like pacing and pointer parallax."
-          tags={['Three.js', 'Custom shaders', 'Interactive']}
-          code={particleSource}
-          codeTitle="ParticleField.tsx"
-        >
-          <ParticlePlayground />
-        </DemoSection>
-        <DemoSection
-          id="scroll-story"
-          index="03"
-          eyebrow="SCROLL CHOREOGRAPHY"
-          title="Give visitors the timeline."
-          description="A reversible, three-chapter object assembly. Scroll becomes the playhead; the story never traps the reader."
-          tags={['Motion', 'useScroll', 'Reversible']}
-          code={storySource}
-          codeTitle="ScrollStory.tsx"
-          wide
-        >
-          <ScrollStory />
-        </DemoSection>
-        <DemoSection
-          id="cascade"
-          index="04"
-          eyebrow="CARD CASCADE"
-          title="A deck with a point of view."
-          description="Five objects unfold from a single stack. Scroll-linked rotation, depth and spacing make the reveal feel tactile."
-          tags={['CSS 3D', 'Spring', 'Responsive']}
-          code={cascadeSource}
-          codeTitle="CardCascade.tsx"
-          wide
-        >
-          <CardCascade />
-        </DemoSection>
-        <DemoSection
-          id="gallery"
-          index="05"
-          eyebrow="HORIZONTAL GALLERY"
-          title="Go sideways. Naturally."
-          description="Turn vertical scrolling into a cinematic horizontal reel, complete with original generative artwork and progress feedback."
-          tags={['Sticky scene', 'SVG artwork', 'Touch fallback']}
-          code={gallerySource}
-          codeTitle="HorizontalGallery.tsx"
-          wide
-        >
-          <HorizontalGallery />
-        </DemoSection>
-        <DemoSection
-          id="micro"
-          index="06—08"
-          eyebrow="MICRO INTERACTIONS"
-          title="The details make it feel expensive."
-          description="Magnetic buttons, spring-tilt cards and masked type. Small moments, tuned with the same care as the big scenes."
-          tags={['Magnetic', 'Tilt', 'Masked type']}
-          code={`${magneticSource}\n\n/* ===== TiltCard.tsx ===== */\n${tiltSource}\n\n/* ===== SplitText.tsx ===== */\n${splitSource}`}
-          codeTitle="Micro interactions"
-        >
-          <MicroShowcase />
-        </DemoSection>
-        <QuickStart />
+      </header>
+      <main>
+        {page === 'showcase' && (
+          <Showcase id={id} select={select} saved={saved.includes(id)} toggle={() => toggle(id)} />
+        )}
+        {page === 'collection' && (
+          <section className="collection">
+            <div className="studio-title">
+              <h2>{nav[1][1]}</h2>
+              <button aria-pressed={onlySaved} onClick={() => filter(!onlySaved)}>
+                <Heart size={16} fill={onlySaved ? 'currentColor' : 'none'} />
+                {l('Saved', '收藏', '保存済み', 'Favoritos')} {saved.length}
+              </button>
+            </div>
+            {invalid && (
+              <p className="notice">
+                {l(
+                  'This project link is invalid or retired. Choose another work.',
+                  '这个项目链接已失效或对应作品已下架。请从下方选择其他作品。',
+                  'この作品は利用できません。別の作品を選んでください。',
+                  'Este enlace ya no está disponible. Elige otra obra.',
+                )}
+              </p>
+            )}
+            <div className="grid">
+              {scenes.map((s, i) =>
+                onlySaved && !saved.includes(s.id) ? null : (
+                  <article key={s.id}>
+                    <button
+                      className="tile"
+                      onPointerEnter={() => hover(s.id)}
+                      onPointerLeave={() => hover('')}
+                      onFocus={() => hover(s.id)}
+                      onBlur={() => hover('')}
+                      onClick={() => open(s.id)}
+                    >
+                      <div className="thumb">
+                        <img width="600" height="375" src={poster(s.id)} alt="" />
+                        {motionHover && preview === s.id && supportsScene(s.id) && (
+                          <MotionScene project={projectFor(s.id)} />
+                        )}
+                      </div>
+                      <span>
+                        <small>{number(i)}</small>
+                        {s.name}
+                      </span>
+                    </button>
+                    <button
+                      className="save"
+                      aria-label={s.name + ' ' + l('favorite', '收藏', '保存', 'favorito')}
+                      aria-pressed={saved.includes(s.id)}
+                      onClick={() => toggle(s.id)}
+                    >
+                      <Heart size={18} fill={saved.includes(s.id) ? 'currentColor' : 'none'} />
+                    </button>
+                  </article>
+                ),
+              )}
+            </div>
+            {onlySaved && saved.length === 0 && (
+              <button className="empty" onClick={() => filter(false)}>
+                {l(
+                  'No favorites yet. Browse the collection',
+                  '还没有收藏，查看全部作品',
+                  'コレクションに戻る',
+                  'Ver todas las obras',
+                )}{' '}
+                ↗
+              </button>
+            )}
+          </section>
+        )}
+        {page === 'studio' && (
+          <Studio project={current} update={update} source={() => inspect(true)} select={select} />
+        )}
       </main>
-      <Footer />
       <CodeDialog
-        open={Boolean(source)}
-        title={source ? `${source.title} — ${source.file}` : 'FX renderer'}
+        open={source}
+        title={active.name}
         code={
-          source?.file === 'draw.ts'
-            ? studioSource
-            : source?.file === 'advancedRenderers.ts'
-              ? advancedRendererSource
-              : rendererSource
+          source
+            ? gpuScenes.includes(id)
+              ? id === 'prism-fold' || id === 'golden-hour'
+                ? mesh
+                : sky
+              : id === 'solar-weave'
+                ? draw
+                : ink
+            : ''
         }
-        onClose={() => setSource(null)}
+        onClose={() => inspect(false)}
       />
     </MotionProvider>
   );

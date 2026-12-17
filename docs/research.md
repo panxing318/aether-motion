@@ -1,76 +1,21 @@
-# Design research and license boundaries
+# Notes on motion and interaction
 
-Reviewed: **2026-12-17**.
+The gallery uses original artwork and shader code. These references informed design decisions. Dependencies and licenses are tracked separately in [NOTICE](../NOTICE.md).
 
-## Selection signals
+## Spatial form
 
-### GetLayers
+- [Three.js tube frames](https://github.com/mrdoob/three.js/blob/dev/src/geometries/TorusKnotGeometry.js) and [Drei transmission](https://github.com/pmndrs/drei/blob/master/src/core/MeshTransmissionMaterial.tsx) prompted experiments in changing a cross-section along a path and separating color by viewing angle. [Prism Fold](../src/art/surface.ts) sweeps a pleated ellipse and uses procedural light strips. Its coating is an artistic reflection model.
+- [LUME](https://github.com/lume/lume/blob/develop/src/core/Element3D.ts) shows how nested transforms compound. Gilded rotates each vane locally before the assembly turns towards the pointer.
+- [Two.js](https://github.com/jonobr1/two.js/blob/dev/src/path.js) and [Manim](https://github.com/ManimCommunity/manim/blob/main/manim/animation/composition.py) informed the separation of path geometry and timing. Phosphor samples a pair of oscillators, while Drift Atlas connects simulated paths to a live histogram.
 
-Public like counts on the homepage made these the clearest popularity signals:
+## Choreography
 
-| Public entry | Likes at review | Pattern carried into Aether |
-| --- | ---: | --- |
-| Relay | 387 | Product-first motion hierarchy |
-| Lumière | 366 | Cinematic atmosphere |
-| Hale & Hone | 355 | Editorial pacing and tactile detail |
-| AI Studio | 351 | Technical visual language |
-| Mirror Hall | 176 | Spatial carousel thinking |
-| Tunnel Gallery | 154 | Depth and camera-led scenes |
-| Cards Cascade | 115 | Stacked-to-spread card choreography |
-| Tress | 41 | Interactive procedural colour |
+- [Motion Canvas](https://github.com/motion-canvas/motion-canvas/blob/main/packages/core/src/flow/sequence.ts), [Motion](https://github.com/motiondivision/motion/blob/main/packages/motion-dom/src/utils/stagger.ts) and [Anime.js](https://github.com/juliangarnier/anime/blob/master/src/utils/stagger.js) offer complementary ways to offset a sequence. Echo Array computes phase from each tile’s radial distance. No queue of timers is needed to play it backwards.
+- [Ola](https://github.com/franciscop/ola), [TweenJS](https://github.com/CreateJS/TweenJS), [Shifty](https://github.com/jeremyckahn/shifty) and [Lottie Web](https://github.com/airbnb/lottie-web) informed the study of interpolation and adjacent animation steps. Redline uses a continuous eased value and a separate carry window for each digit. The editor does not import Lottie files.
 
-GetLayers also documents performance, responsive layouts, reduced-motion considerations and source-first workflows. Those engineering constraints informed Aether's implementation checklist.
+## From preview to output
 
-Sources:
-- https://www.getlayers.ai/
-- https://www.getlayers.ai/docs
-- https://www.getlayers.ai/terms-of-use
-
-### Motion / Edok Studio
-
-The public catalogue demonstrates two useful approaches to scroll storytelling: frame-sequence scrubbing for camera-heavy footage and real-time 3D for lighter product scenes. Aether uses original DOM/CSS and real-time particle scenes rather than copying any frame sequence or template.
-
-Sources:
-- https://motion.edokstudio.com/
-- https://motion.edokstudio.com/templates
-- https://motion.edokstudio.com/license
-
-### ScrollHaus
-
-The curated showcase emphasizes preview-first discovery, reversible scroll interaction, 3D characters and bold type. It does not expose comparable public like counts on the catalogue cards reviewed, so no popularity numbers are claimed here.
-
-Sources:
-- https://scrollhaus.ai/
-- https://scrollhaus.ai/license/
-- https://github.com/amj1994/scrollhaus-free
-
-### Aurelia Sites
-
-Aurelia presents a prompt-driven React/Tailwind workflow and a broad template taxonomy. The public template page did not expose ratings or collection counts during review, so it informed workflow rather than a popularity ranking.
-
-Sources:
-- https://aureliasites.com/
-- https://aureliasites.com/templates
-- https://aureliasites.com/terms
-
-## Second-wave research — FX200
-
-The 0.3 expansion also reviewed Motion's public spring, gesture and scroll-linked animation guidance, the current GetLayers gallery, and the Codrops tutorial/playground indexes. These sources suggested directions such as velocity-aware physics, liquid metaballs, holographic cloth, dot globes, kinetic type, texture displacement, particle trails, PS1-style geometry and optical interference.
-
-Aether translates those broad techniques into independent Canvas algorithms. The second wave adds 25 renderer families and 100 presets; it does not reuse the referenced implementations. Reaction Field is explicitly reaction-inspired rather than a Gray–Scott simulator, and Voxel Cube uses original perspective projection rather than a copied 3D scene.
-
-Additional public references:
-
-- https://motion.dev/
-- https://motion.dev/docs/react
-- https://www.getlayers.ai/
-- https://www.codrops.com/codrops/category/tutorials/
-- https://www.codrops.com/codrops/category/playground/
-
-## What is and is not included
-
-Aether contains **new implementations** of general interaction techniques: procedural gradients, point clouds, sticky scroll scenes, card fans, horizontal galleries, magnetic buttons, tilt cards and masked typography.
-
-It does **not** contain proprietary source code, paid prompts, downloaded templates, media, frame sequences, brand assets or copies of the named commercial designs. Public descriptions and visible interaction patterns were used as research references only.
-
-The reviewed commercial licenses generally permit building customized end sites but restrict redistributing the underlying templates, prompts or source libraries. This repository therefore uses an independent MIT-licensed implementation. Anyone adding third-party material in a pull request must document its license and redistribution rights.
+- [Nekt0](https://nekt0-astra.vercel.app/) and [MotionSites](https://motionsites.ai/) inspired the short path from viewing a work to reusing its settings. Every stored thumbnail comes from the same drawing functions as its playable scene.
+- [Konva](https://github.com/konvajs/konva) inspired direct positioning. Caption positions are normalized to the frame and can also be changed with sliders.
+- [Remotion Skills](https://github.com/remotion-dev/skills) informed the explicit time input for frames and the terminal workflow. [gifenc](https://github.com/mattdesl/gifenc) is the actual GIF encoder used by Studio.
+- The [3D tools](https://x.com/unicodef1wn/status/2133094492047560895), [quantitative models](https://x.com/Dan1ro0/status/2133330517143810314) and [animation tools](https://x.com/brunosolenne/status/2133269632144519411) threads helped select the visual studies. Drift Atlas uses synthetic random walks for illustration only.

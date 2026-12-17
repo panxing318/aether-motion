@@ -1,7 +1,7 @@
 {
   "name": "aether-motion",
   "version": "0.3.0",
-  "description": "Open-source motion studio for React and TypeScript. Edit 200 effects, scrub a timeline, copy code or export GIF, PNG and video locally.",
+  "description": "Twelve original motion studies in WebGL and Canvas. Remix light, type and geometry in your browser, export a clip or use the React source.",
   "license": "MIT",
   "author": "Muyan",
   "type": "module",
@@ -34,7 +34,8 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "render": "node scripts/render.mjs"
+    "render": "node scripts/render.mjs",
+    "test:scenes": "node scripts/check-scenes.mjs"
   },
   "peerDependencies": {
     "motion": ">=12.0.0",

@@ -5,16 +5,21 @@ import ts from 'typescript';
 
 describe('studio projects', () => {
   it('round-trips every gallery and studio scene', () => {
-    expect(new Set(scenes.map((s) => s.id)).size).toBe(206);
+    expect(new Set(scenes.map((s) => s.id)).size).toBe(12);
     for (const scene of scenes) {
       const p = projectFor(scene.id);
       expect(decodeProject(encodeProject(p))).toEqual(p);
     }
   });
+  it('keeps archived presets out of the live gallery', () => {
+    expect(decodeProject('#studio?id=voxelCube-voxel-cube')).toBeNull();
+    expect(scenes.every((s) => s.note.length > 0)).toBe(true);
+  });
   it('preserves typed captions and composition controls', () => {
     const p = {
       ...projectFor('pulse-count'),
       target: 999,
+      word: '动效 🎬',
       format: 2,
       ease: 2,
       duration: 3,
