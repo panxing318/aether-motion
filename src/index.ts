@@ -21,3 +21,6 @@ export { MotionProvider, useMotionControl } from './components/ui/MotionProvider
 export { createParticlePositions } from './lib/particles';
 export type { ParticleShape } from './lib/particles';
 export { clamp, easeOutExpo, lerp, mapRange } from './lib/math';
+export { MotionScene, type MotionSceneProps } from './studio/MotionScene';
+export { drawFrame } from './studio/draw';
+export { scenes, featured, decodeProject, encodeProject, projectFor, type Project } from './studio/project';

@@ -1,36 +1,34 @@
-<div align="center">
-  <img src="docs/assets/fx200.png" alt="Aether Motion FX200 — Voxel Cube running with live controls" width="82%" />
+# Aether Motion
 
-  # Aether Motion
+**Edit a motion graphic in your browser. Ship it as React, GIF, PNG or video.**
 
-  **Make the web feel alive.**
+[Open Studio](https://panxing318.github.io/aether-motion/#studio) · [Explore 200 effects](https://panxing318.github.io/aether-motion/#fx200) · [Quick start](#quick-start) · [简体中文](README.zh-CN.md)
 
-  200 live generative effects. 50 real renderers. Four languages. Zero stock footage.<br />
-  Tune the parameters, switch the palette, copy the TypeScript, and ship something worth watching.
+[![CI](https://github.com/panxing318/aether-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/panxing318/aether-motion/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/License-MIT-ff623b.svg)](LICENSE)
 
-  [![CI](https://github.com/panxing318/aether-motion/actions/workflows/ci.yml/badge.svg)](https://github.com/panxing318/aether-motion/actions/workflows/ci.yml)
-  [![License: MIT](https://img.shields.io/badge/License-MIT-d6ff5f.svg)](LICENSE)
-  [![React 19](https://img.shields.io/badge/React-19-61dafb.svg)](https://react.dev)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-ready-3178c6.svg)](https://www.typescriptlang.org)
+[![Solar Weave, rendered with Aether Motion](docs/assets/weave.gif)](https://panxing318.github.io/aether-motion/#studio?id=solar-weave&duration=3)
 
-  **[Enter FX200](https://panxing318.github.io/aether-motion/#fx200) · [Quick start](#quick-start) · [The collection](#fx200--the-collection) · [Contributing](CONTRIBUTING.md)**
+## Remix a scene
 
-</div>
+| Open a live project | Try this |
+| --- | --- |
+| [Solar Weave](https://panxing318.github.io/aether-motion/#studio?id=solar-weave&duration=3) | Change the palette of a twisting bundle of light. Export a three-second GIF. |
+| [Blue Orbit](https://panxing318.github.io/aether-motion/#studio?id=blue-orbit&format=2&text=ORBIT) | Drag the title across a vertical particle poster. |
+| [Phase Shift](https://panxing318.github.io/aether-motion/#studio?id=phase-shift) | Scrub the timeline to see circular motion trace a sine wave. |
+| [Monte Carlo](https://panxing318.github.io/aether-motion/#studio?id=path-ensemble) | Spread a fan of simulated random walks. This is a visual study with synthetic data. |
+| [Pulse Count](https://panxing318.github.io/aether-motion/#studio?id=pulse-count&target=12480&duration=3&format=1) | Change the target number and compare easing curves. |
+| [Tidal Mesh](https://panxing318.github.io/aether-motion/#studio?id=tidal-mesh) | Tune the spacing and amplitude of staggered wavefronts. |
 
-## 200 effects. Built to be used.
+![Blue Orbit in Studio](docs/assets/studio.jpg)
 
-FX200 is a developer-focused motion reference station, not a screenshot gallery or a list of names. Every preset is rendered live and can be inspected, tuned, recolored and copied while it runs.
+All six scenes and the original 200 presets share a timeline, six palettes, draggable text and landscape, square and portrait formats. Browse by category, search by name or save favorites. The interface supports English, 中文, 日本語 and Español.
 
-- **200 runnable presets** across optics, particles, typography, generative art and procedural scenes.
-- **50 original renderer families** with four distinct presets each — shared architecture, not 200 copy-pasted components.
-- **Live controls** for speed, intensity, density and six color palettes.
-- **Copy current TSX** with the selected effect, palette and control values already wired in.
-- **Renderer source dialogs** for both the core and advanced engines.
-- **Four-language interface** — English, 中文, 日本語 and Español — with persistent language selection.
-- **Pointer-reactive stage** with previous/next, random, pause and fullscreen controls.
-- **Search, category filters and persistent favorites** across the complete collection.
-- **Keyboard navigation** — arrow keys switch effects, Space pauses and F enters fullscreen while the stage is focused.
-- **MIT licensed** — use it in personal and commercial work.
+- **Share link** encodes the project in the URL fragment. Anyone with the link can read the caption. Leave private information out.
+- **Copy TSX** gives you a component for this source tree. **Copy AI prompt** generates a brief with the same settings locally.
+- **PNG** captures the playhead at 1920 px on the long edge. **GIF** samples the full clip at 15 fps and 640 px. **Video** records in real time at 1280 px, using MP4 or WebM depending on browser support. Keep the tab visible during export. Video frame rate depends on the device.
+- Exports use a neutral pointer. Temporary hover offsets are preview-only. Loops may have a visible cut, especially with fractional speeds or a counter reset.
+- Focus the preview and press **Space** to pause, **← / →** to switch or **F** for an expanded view. **Esc** exits.
 
 ## FX200 — the collection
 
@@ -42,17 +40,7 @@ FX200 is a developer-focused motion reference station, not a screenshot gallery 
 | Generative | 40 | Pixel Dither, Halftone Dots, Reaction Field, Moire Interference, Circuit Board |
 | Scenes | 40 | Depth Card, Blurred Rays, Tunnel Rush, Ocean Waves, Terrain Flyover, Aurora Sky |
 
-The original 20 requested directions remain preserved as source presets. The second wave adds 25 new renderer families and 100 runnable presets inspired by broad public interaction techniques, with independent implementations.
-
 The machine-readable collection lives in [`src/fx/catalog.ts`](src/fx/catalog.ts). The original 25 engines are in [`src/fx/renderers.ts`](src/fx/renderers.ts); the 25 new engines are in [`src/fx/advancedRenderers.ts`](src/fx/advancedRenderers.ts).
-
-## Developer workflow
-
-1. **Preview** any effect on the live stage or in the collection thumbnails.
-2. **Tune** speed, intensity, density, pointer response and palette.
-3. **Copy TSX** to get the exact current preset as a React component.
-4. **Inspect the renderer** when you want to change the underlying drawing algorithm.
-5. **Ship it** in your own project under the MIT license.
 
 ## Eight core motion primitives
 
@@ -74,36 +62,41 @@ Requires **Node.js 20.19+ or 22.12+** and npm.
 ```bash
 git clone https://github.com/panxing318/aether-motion.git
 cd aether-motion
-npm install
+npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite and choose **Explore 200 effects**.
+Open the local URL printed by Vite. Choose **Open studio** or select an effect in the gallery.
 
-### Use a generative effect
+### Render from a terminal or coding agent
 
-The fastest route is **Copy TSX** on any live stage. To assemble an effect manually:
+Use local Chrome or set `CHROME_PATH` to a Chromium executable. Each command writes to a new path. A URL is parsed for settings only. Rendering uses your local checkout.
+
+```sh
+npm run render -- --list
+npm run render -- solar-weave still.png 1.5
+npm run render -- '#studio?id=solar-weave&duration=3' weave.gif
+npm run render -- '#studio?id=blue-orbit&format=2&duration=3&text=ORBIT' orbit.mp4
+```
+
+For video, use the extension supported by your browser. See [the agent guide](AGENTS.md) and [project schema](src/studio/project.ts).
+
+### Use a scene in React
+
+Save this in `src/Poster.tsx` in the checkout.
 
 ```tsx
-import { FxCanvas, MotionProvider, fxCatalog, fxPalettes } from './aether';
-import './aether/styles/fx.css';
+import { MotionScene } from './studio/MotionScene';
+import { projectFor } from './studio/project';
 
-export function VisualStage() {
-  return (
-    <MotionProvider>
-      <div style={{ position: 'relative', minHeight: '70vh' }}>
-        <FxCanvas
-          effect={fxCatalog[124]} // Voxel Cube
-          palette={fxPalettes[0]}
-          speed={1}
-          intensity={1.2}
-          density={1}
-        />
-      </div>
-    </MotionProvider>
-  );
+const project = { ...projectFor('blue-orbit'), text: 'ORBIT', format: 2 };
+
+export function Poster() {
+  return <MotionScene project={project} />;
 }
 ```
+
+For frame-by-frame control, pass `playing={false}` and `time={1.5}` in seconds. The library entry point also exports `drawFrame`, `encodeProject` and `decodeProject`.
 
 For the eight core primitives, install the peer libraries and copy the relevant component from `src/components/effects` plus its dependencies:
 
@@ -137,6 +130,7 @@ src/
 ├── i18n/              # English, 中文, 日本語 and Español interface
 ├── hooks/             # Responsive helpers
 ├── lib/               # Deterministic geometry and motion math
+├── studio/            # Scene player, drawing, project links and local exports
 ├── styles/            # Core, effect and FX styles
 ├── App.tsx            # Interactive documentation
 └── index.ts           # Library exports
@@ -144,7 +138,7 @@ src/
 
 ## Performance and accessibility
 
-Aether caps pixel ratios, pauses off-screen particle rendering and uses deterministic geometry to avoid unnecessary regeneration. FX thumbnails render only near the viewport and are capped at 24 fps; the main stage can run at 60 fps. Reduced-motion preferences and the global motion pause freeze generative scenes on a readable frame.
+Aether caps pixel ratios, pauses off-screen particle rendering and uses deterministic geometry to avoid unnecessary regeneration. FX thumbnails render only near the viewport and are capped at 24 fps; Studio targets about 30 fps. Reduced-motion preferences and the global motion pause freeze generative scenes on a readable frame.
 
 For production, profile on your target devices and tune density, renderer complexity and thumbnail count. A smooth demo is a starting point, not a substitute for device testing.
 
