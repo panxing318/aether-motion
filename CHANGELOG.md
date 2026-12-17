@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- Replace FX200 with twelve original interactive works and a full-window showcase.
+- Add four WebGL 2 works, motion previews, favorites, per-scene editing and scene-specific controls.
+- Add a browser check for repeatable frames across three aspect ratios.
+- Remove FxCanvas, the FX catalog, legacy renderers and their TypeScript snippet API. Use MotionScene and projectFor for new code.
+
 ## 0.3.0 — 2026-12-17
 
 ### Added

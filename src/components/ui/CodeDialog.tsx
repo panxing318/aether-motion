@@ -35,7 +35,7 @@ export function CodeDialog({ open, title, code, onClose }: CodeDialogProps) {
       <div className="code-dialog-panel">
         <header className="code-dialog-header">
           <div>
-            <span className="eyebrow">COPY / PASTE / SHIP</span>
+            <span className="eyebrow">AETHER MOTION</span>
             <h3>{title}</h3>
           </div>
           <div className="code-dialog-actions">
