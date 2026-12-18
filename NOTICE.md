@@ -20,3 +20,5 @@ Studio additions
 - Playwright Core (Apache-2.0), used only by the development CLI.
 
 The demo includes the [font license](public/manrope-license.txt) and [encoder license](public/gifenc-license.txt).
+
+The standalone cover editor includes license notices for its bundled dependencies. The cover CLI uses Node built-ins. The web component uses the local rendering code. Both standalone scripts include the Aether Motion MIT license.

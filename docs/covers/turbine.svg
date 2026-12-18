@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Vector — A compact inference engine">
+ <title>Vector — A compact inference engine</title>
+ <metadata id="aether-v1">#covers?design=turbine&amp;color=ion&amp;title=Vector&amp;subtitle=A+compact+inference+engine&amp;label=RUST+++%2F+++CLI&amp;font=Mono&amp;speed=1&amp;flip=false</metadata>
+ <rect width="1200" height="400" fill="#080d1d"/>
+ <g><defs>
+    <linearGradient id="blade" x1=".01" y1=".12" x2=".96" y2=".83">
+      <stop stop-color="#f7faff"/><stop offset=".19" stop-color="#63f6ff"/>
+      <stop offset=".48" stop-color="#6a62ff" stop-opacity=".42"/>
+      <stop offset=".78" stop-color="#ff9dd6" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#080d1d"/>
+    </linearGradient>
+    <radialGradient id="depth"><stop stop-color="#6a62ff" stop-opacity=".6"/><stop offset=".66" stop-color="#6a62ff" stop-opacity=".18"/><stop offset="1" stop-color="#6a62ff" stop-opacity="0"/></radialGradient>
+    <g id="vane">
+      <path d="M-22 -74Q10 -141 113 -165Q174 -114 90 -14Q89 -59 -22 -74" fill="url(#blade)" fill-opacity=".67" stroke="url(#blade)" stroke-width=".9"/>
+      <path d="M-22 -74Q10 -141 113 -165" fill="none" stroke="#f7faff" stroke-width=".75"/>
+    </g>
+    <g id="iris"><use href="#vane" transform="rotate(0)"/><use href="#vane" transform="rotate(10)"/><use href="#vane" transform="rotate(20)"/><use href="#vane" transform="rotate(30)"/><use href="#vane" transform="rotate(40)"/><use href="#vane" transform="rotate(50)"/><use href="#vane" transform="rotate(60)"/><use href="#vane" transform="rotate(70)"/><use href="#vane" transform="rotate(80)"/><use href="#vane" transform="rotate(90)"/><use href="#vane" transform="rotate(100)"/><use href="#vane" transform="rotate(110)"/><use href="#vane" transform="rotate(120)"/><use href="#vane" transform="rotate(130)"/><use href="#vane" transform="rotate(140)"/><use href="#vane" transform="rotate(150)"/><use href="#vane" transform="rotate(160)"/><use href="#vane" transform="rotate(170)"/><use href="#vane" transform="rotate(180)"/><use href="#vane" transform="rotate(190)"/><use href="#vane" transform="rotate(200)"/><use href="#vane" transform="rotate(210)"/><use href="#vane" transform="rotate(220)"/><use href="#vane" transform="rotate(230)"/><use href="#vane" transform="rotate(240)"/><use href="#vane" transform="rotate(250)"/><use href="#vane" transform="rotate(260)"/><use href="#vane" transform="rotate(270)"/><use href="#vane" transform="rotate(280)"/><use href="#vane" transform="rotate(290)"/><use href="#vane" transform="rotate(300)"/><use href="#vane" transform="rotate(310)"/><use href="#vane" transform="rotate(320)"/><use href="#vane" transform="rotate(330)"/><use href="#vane" transform="rotate(340)"/><use href="#vane" transform="rotate(350)"/></g>
+  </defs>
+  <style>@keyframes rotate{to{transform:rotate(360deg)}} .wheel{animation:rotate 32s linear infinite}.inner{animation:rotate 21s linear infinite reverse}</style>
+  <g transform="translate(897 200)">
+  <circle r="418" fill="url(#depth)"/>
+  <g class="wheel"><use href="#iris"/></g>
+  <g transform="scale(.73 -.73)" opacity=".8"><g class="inner"><use href="#iris"/></g></g>
+  <g fill="none" stroke="#63f6ff" opacity=".48"><circle r="250" stroke-dasharray="1 6"/><circle r="260" opacity=".4"/><circle r="45" stroke-dasharray="1 4"/></g>
+  <g class="inner"><circle r="5" cy="250" fill="#63f6ff"/><circle cx="-250" r="3" fill="#ff9dd6"/></g>
+  </g>
+ <defs><linearGradient id="readability"><stop offset="0" stop-color="#080d1d"/><stop offset=".38" stop-color="#080d1d" stop-opacity=".92"/><stop offset=".6" stop-color="#080d1d" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="400" fill="url(#readability)"/></g>
+ <g transform="translate(68 0)" text-anchor="start" fill="#f7faff" font-family="Helvetica Neue,Arial,sans-serif">
+ <g transform="translate(0 138.4)"><path d="M0 0h35" stroke="#63f6ff" stroke-width="3"/><text x="50" y="6" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="17" font-weight="600" letter-spacing="2" fill="#f7faff" xml:space="preserve">RUST   /   CLI</text></g>
+ <text y="238.8" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="91" font-weight="700" letter-spacing="-.045em">Vector</text>
+ <text y="296.8" font-size="27" opacity=".82">A compact inference engine</text>
+ </g>
+ <style>@media (prefers-reduced-motion: reduce){*{animation-play-state:paused!important}}</style>
+</svg>

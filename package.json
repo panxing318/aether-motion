@@ -1,7 +1,7 @@
 {
   "name": "aether-motion",
-  "version": "0.4.0",
-  "description": "80 editable WebGL and Canvas animations for the browser. Remix motion, export standalone HTML or video, and build with React and TypeScript.",
+  "version": "0.5.0",
+  "description": "Make animated SVG covers for GitHub READMEs and embed 80 interactive motion scenes on the web. Browser studio, standalone CLI and React components.",
   "license": "MIT",
   "author": "Muyan",
   "type": "module",
@@ -19,7 +19,12 @@
       "import": "./dist-lib/index.js",
       "require": "./dist-lib/index.cjs"
     },
-    "./styles.css": "./dist-lib/index.css"
+    "./styles.css": "./dist-lib/index.css",
+    "./covers": {
+      "types": "./dist-lib/covers/core.d.ts",
+      "import": "./dist-lib/covers/core.js",
+      "require": "./dist-lib/covers/core.cjs"
+    }
   },
   "files": [
     "dist-lib",
@@ -29,7 +34,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
-    "build:lib": "tsup src/index.ts --format esm,cjs --dts --external react,react-dom,three,motion --out-dir dist-lib",
+    "build:lib": "tsup src/index.ts src/covers/core.ts --format esm,cjs --dts --external react,react-dom,three,motion --out-dir dist-lib && node scripts/cover.mjs",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
@@ -38,9 +43,15 @@
     "test:scenes": "node scripts/check-scenes.mjs",
     "posters": "node scripts/posters.mjs",
     "player": "node scripts/player.mjs",
-    "predev": "npm run player",
-    "prebuild": "npm run player",
-    "catalog": "node scripts/catalog.mjs"
+    "predev": "npm run player && npm run embed",
+    "prebuild": "npm run player && npm run embed",
+    "catalog": "node scripts/catalog.mjs",
+    "cover": "node scripts/cover.mjs && node dist-lib/aether-cover.mjs",
+    "embed": "node scripts/embed.mjs",
+    "test:embed": "node scripts/check-embed.mjs",
+    "test:covers": "node scripts/check-covers.mjs",
+    "postbuild": "node scripts/offline.mjs",
+    "examples": "node scripts/examples.mjs"
   },
   "peerDependencies": {
     "motion": ">=12.0.0",
@@ -69,5 +80,8 @@
     "typescript": "~5.9.2",
     "vite": "^7.1.5",
     "vitest": "^3.2.4"
+  },
+  "bin": {
+    "aether-cover": "dist-lib/aether-cover.mjs"
   }
 }

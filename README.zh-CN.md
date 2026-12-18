@@ -1,20 +1,56 @@
+[![Aether Motion • Animated SVG covers for GitHub](docs/covers/torus.svg)](https://panxing318.github.io/aether-motion/#covers)
+
+**[制作 GitHub 动态封面 ↗](https://panxing318.github.io/aether-motion/#covers)** · [12 款示例](docs/covers.md) · [80 件网页动效](https://panxing318.github.io/aether-motion/#collection) · [下载](https://github.com/panxing318/aether-motion/releases/latest) · [English](README.md)
+
 # Aether Motion
 
-**80 件可编辑的动效作品，一个浏览器工作台。** 输入一句话做成动态海报，转动三维雕塑观察反光，或用自己的任务数据回放多条并行执行轨迹。可直接导出离线 HTML、视频和 GIF，也可以取用 React 与 TypeScript 源码。
+把仓库名做成一张会动的 SVG。上面的封面就是本项目生成的，大小约 12 KB。文件包含动画和编辑参数，无需 JavaScript、外部字体或在线渲染服务。
 
-[编辑动态文字](https://panxing318.github.io/aether-motion/#studio?id=banner&word=灵感) · [浏览 80 件作品](https://panxing318.github.io/aether-motion/#collection) · [逐件查看源码](docs/catalog.md) · [English](README.md)
+## 放进自己的 README
 
-[![六件由项目实时渲染的作品](docs/assets/reel.gif)](https://panxing318.github.io/aether-motion/)
+1. [进入封面编辑器](https://panxing318.github.io/aether-motion/#covers)，输入标题，或点击「导入仓库」粘贴公开 GitHub 仓库地址。
+2. 选择设计、配色、字体和速度，点击「下载 SVG」。
+3. 把 `cover.svg` 和 `README.md` 放在同一目录提交，再把编辑器生成的 Markdown 粘贴到 README 中。
 
-## 从作品开始
+```md
+![我的项目](./cover.svg)
+```
 
-| [Lotus Engine](https://panxing318.github.io/aether-motion/#studio?id=lotus-engine) | [Dune Sea](https://panxing318.github.io/aether-motion/#studio?id=heat-haze) | [Medusa](https://panxing318.github.io/aether-motion/#studio?id=medusa) |
-| --- | --- | --- |
-| [![Lotus Engine](public/art/lotus-engine.jpg)](https://panxing318.github.io/aether-motion/#studio?id=lotus-engine) | [![Dune Sea](public/art/heat-haze.jpg)](https://panxing318.github.io/aether-motion/#studio?id=heat-haze) | [![Medusa](public/art/medusa.jpg)](https://panxing318.github.io/aether-motion/#studio?id=medusa) |
-| [Scanline](https://panxing318.github.io/aether-motion/#studio?id=type-scan) | [Fourth Axis](https://panxing318.github.io/aether-motion/#studio?id=tesseract) | [Delegation](https://panxing318.github.io/aether-motion/#studio?id=agent-tree) |
-| [![Scanline](public/art/type-scan.jpg)](https://panxing318.github.io/aether-motion/#studio?id=type-scan) | [![Fourth Axis](public/art/tesseract.jpg)](https://panxing318.github.io/aether-motion/#studio?id=tesseract) | [![Delegation](public/art/agent-tree.jpg)](https://panxing318.github.io/aether-motion/#studio?id=agent-tree) |
-| [Signal Recovery](https://panxing318.github.io/aether-motion/#studio?id=kalman) | [Petrol](https://panxing318.github.io/aether-motion/#studio?id=melt) | [Cassini](https://panxing318.github.io/aether-motion/#studio?id=saturn) |
-| [![Signal Recovery](public/art/kalman.jpg)](https://panxing318.github.io/aether-motion/#studio?id=kalman) | [![Petrol](public/art/melt.jpg)](https://panxing318.github.io/aether-motion/#studio?id=melt) | [![Cassini](public/art/saturn.jpg)](https://panxing318.github.io/aether-motion/#studio?id=saturn) |
+点击示例就能编辑。
+
+| [![Summit](docs/covers/summit.svg)](https://panxing318.github.io/aether-motion/#covers?design=summit&color=ember&title=Basecamp&subtitle=An+offline+guide+to+the+trails&label=FIELD+NOTES+++%2F+++VOL.+04&font=Serif&speed=1&flip=false) | [![Tide](docs/covers/tide.svg)](https://panxing318.github.io/aether-motion/#covers?design=tide&color=ion&title=%E6%BD%AE%E6%B1%90&subtitle=%E8%AE%A9%E6%AF%8F%E4%B8%80%E8%A1%8C%E4%BB%A3%E7%A0%81%E9%83%BD%E6%9C%89%E8%87%AA%E5%B7%B1%E7%9A%84%E8%8A%82%E5%A5%8F&label=%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE+++%2F+++%E5%89%8D%E7%AB%AF&font=Serif&speed=1&flip=false) |
+| --- | --- |
+| [![Mosaic](docs/covers/mosaic.svg)](https://panxing318.github.io/aether-motion/#covers?design=mosaic&color=pearl&title=Shape+Kit&subtitle=Components+for+playful+interfaces&label=DESIGN+SYSTEM&font=Sans&speed=1&flip=false) | [![Sundown](docs/covers/sundown.svg)](https://panxing318.github.io/aether-motion/#covers?design=sundown&color=ember&title=Night+Drive&subtitle=A+small+radio+for+the+open+road&label=SYNTH+++%2F+++LIVE&font=Sans&speed=1&flip=false) |
+
+下次把导出的文件拖回预览区，或点击「打开 SVG」继续编辑。还可以下载 [单文件离线编辑器](https://github.com/panxing318/aether-motion/releases/download/v0.5.0/cover-maker.html)，在电脑上用浏览器打开。
+
+渲染在本地完成。主动导入公开仓库时会向 GitHub 请求资料。导出文件和分享链接含有输入的文字，请勿填写敏感信息。支持减少动态效果的查看器会暂停播放，部分查看器只显示首帧。可选择「静态」导出无动画封面。
+
+## 命令行
+
+下载 [aether-cover.mjs](https://github.com/panxing318/aether-motion/releases/download/v0.5.0/aether-cover.mjs)，使用 Node.js 20.19+ 或 22.12+ 运行。无需安装其他依赖。
+
+```sh
+node aether-cover.mjs --title "潮汐" --subtitle "让代码流动起来" --design tide
+node aether-cover.mjs --from cover.svg --color glacier -o alternate.svg
+node aether-cover.mjs --package package.json --design stack -o package-cover.svg
+node aether-cover.mjs --list
+```
+
+默认不覆盖已有文件。明确需要替换文件时传入 `--force`。在本仓库运行 `npm ci` 后也可以直接用 `npm run cover -- --title "潮汐"`。
+
+## 两行代码嵌入网页
+
+在普通 HTML 页面粘贴下面两行，或从[工作台](https://panxing318.github.io/aether-motion/#studio?id=medusa)编辑场景并复制嵌入代码。
+
+```html
+<script defer src="https://panxing318.github.io/aether-motion/embed.js"></script>
+<aether-motion scene="medusa" controls></aether-motion>
+```
+
+[![六件网页动效](docs/assets/reel.gif)](https://panxing318.github.io/aether-motion/#showcase)
+
+[嵌入参数](docs/embed.md) · [逐件查看源码](docs/catalog.md) · [React 组件安装](README.md#use-the-library-in-your-own-project)
 
 作品集支持搜索、分类、悬停预览和本地收藏。七个分类包括三维雕塑 12 件、光影 13 件、粒子 9 件、动态排版 12 件、几何与物理 13 件、数据模型 11 件、智能体界面 10 件。数据模型采用模拟数据。智能体作品演示任务的执行过程，无需连接 AI 服务。
 
