@@ -10,6 +10,8 @@ Run `npm run typecheck`, `npm test`, `npm run build`, and `npm run build:lib` af
 
 Run `npm run catalog` after metadata edits and `npm run posters -- <id>` after visual edits. Check `npm run test:scenes` in Chrome before submitting renderer changes. The local JSON index is `public/scenes.json`.
 
+Use `npm run examples` to regenerate README artwork. Check SVG changes with `npm run test:covers` and custom element changes with `npm run test:embed`. For GitHub README requests use `npm run cover -- --list` to discover the SVG options. Web components are for HTML pages.
+
 ## Motion rules
 
 - Respect `prefers-reduced-motion` and the global `MotionProvider` pause control.

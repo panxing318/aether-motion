@@ -1,3 +1,4 @@
+import { embedCode } from './snippet';
 import { useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
@@ -237,6 +238,11 @@ export function Studio({
             </p>
           )}
           <div className="file-row">
+            <CopyButton
+              text={embedCode(p)}
+              label={l('Copy embed', '复制网页嵌入代码', '埋め込みをコピー', 'Copiar HTML')}
+              copiedLabel={t('lab.copied')}
+            />
             <CopyButton text={snippet(p)} label={t('lab.copy')} copiedLabel={t('lab.copied')} />
             <CopyButton
               text={prompt(p)}

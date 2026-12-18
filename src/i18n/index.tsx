@@ -89,7 +89,12 @@ const I18nContext = createContext<I18nValue>({
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
-    const stored = window.localStorage.getItem('aether-language');
+    let stored;
+    try {
+      stored = window.localStorage.getItem('aether-language');
+    } catch {
+      /* Offline file or private mode. */
+    }
     if (stored === 'en' || stored === 'zh' || stored === 'ja' || stored === 'es') return stored;
     const browser = navigator.language.toLowerCase();
     if (browser.startsWith('zh')) return 'zh';
@@ -99,7 +104,11 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   });
   const setLanguage = (next: Language) => {
     setLanguageState(next);
-    window.localStorage.setItem('aether-language', next);
+    try {
+      window.localStorage.setItem('aether-language', next);
+    } catch {
+      /* Keep this session's choice. */
+    }
   };
   useEffect(() => {
     document.documentElement.lang = language === 'zh' ? 'zh-CN' : language;

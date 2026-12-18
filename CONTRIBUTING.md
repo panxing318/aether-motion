@@ -44,3 +44,9 @@ Explain the user-facing change, how you tested it and any performance or accessi
 3. Keep IDs stable and unique. Describe the visual technique in the note. If adding a group, update the category labels and the source mapping in `scripts/catalog.mjs`.
 4. Run `npm run posters -- your-id` and `npm run catalog`. Review the inserted preview, source link and Studio URL. Update the expected collection size in the project test and both READMEs.
 5. Run the checks above and `npm run test:scenes` with Chrome. Run `npm run player` to refresh offline exports if you change renderer code while the dev server is running.
+
+## Add an SVG cover
+
+1. Implement an `Art` in [src/covers](src/covers). Return an SVG fragment with a legible first frame, local geometry and CSS keyframes. Keep the subject near the right third of the 1200 × 400 viewBox so the title stays legible. Keep user input out of the fragment.
+2. Register the design and default palette in `core.ts`. Give it an example in `scripts/examples.mjs` and run `npm run examples`. Update the expected design count and README.
+3. Run `npm run test:covers` and check both orientations. Use `npm run test:embed` for changes to the web component. Both commands use Chrome or `CHROME_PATH`.

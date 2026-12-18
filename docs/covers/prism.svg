@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="400" viewBox="0 0 1200 400" role="img" aria-label="Spectrum — A shader workbench for the web">
+ <title>Spectrum — A shader workbench for the web</title>
+ <metadata id="aether-v1">#covers?design=prism&amp;color=orchid&amp;title=Spectrum&amp;subtitle=A+shader+workbench+for+the+web&amp;label=GRAPHICS+++%2F+++WEBGL&amp;font=Sans&amp;speed=1&amp;flip=false</metadata>
+ <rect width="1200" height="400" fill="#150927"/>
+ <g><style>
+ @keyframes levitate{50%{transform:translateY(-12px)}}
+ @keyframes flash{0%,100%{opacity:.4}50%{opacity:1}}
+ @keyframes trace{to{stroke-dashoffset:-100}}
+ .prism{animation:levitate 6s ease-in-out infinite}.beam{animation:flash 3s ease-in-out infinite}.edge{animation:trace 6s linear infinite}
+ </style><defs>
+ <linearGradient id="upper" x2=".95" y2=".46"><stop offset="0%" stop-color="#7139ed"/><stop offset="20%" stop-color="#fe88ee"/><stop offset="40%" stop-color="#150927"/><stop offset="60%" stop-color="#7139ed"/><stop offset="80%" stop-color="#ffb464"/><stop offset="100%" stop-color="#fff0ff"/></linearGradient>
+ <linearGradient id="lower" x1=".83" y1=".1" x2=".27" y2=".86"><stop offset="0%" stop-color="#150927"/><stop offset="16.7%" stop-color="#7139ed"/><stop offset="33.3%" stop-color="#ffb464"/><stop offset="50%" stop-color="#150927"/><stop offset="66.7%" stop-color="#fe88ee"/><stop offset="83.3%" stop-color="#7139ed"/><stop offset="100%" stop-color="#fff0ff"/></linearGradient>
+ <linearGradient id="ice" x2=".25" y2=".84"><stop offset="0%" stop-color="#150927"/><stop offset="16.7%" stop-color="#fe88ee"/><stop offset="33.3%" stop-color="#fff0ff"/><stop offset="50%" stop-color="#ffb464"/><stop offset="66.7%" stop-color="#7139ed"/><stop offset="83.3%" stop-color="#150927"/><stop offset="100%" stop-color="#ffb464"/></linearGradient>
+ <linearGradient id="ray" ><stop offset="0%" stop-color="#150927"/><stop offset="33.3%" stop-color="#150927"/><stop offset="66.7%" stop-color="#fe88ee"/><stop offset="100%" stop-color="#fff0ff"/></linearGradient>
+ <linearGradient id="fan" x2="0" y2="1"><stop offset="0%" stop-color="#ffb464"/><stop offset="33.3%" stop-color="#7139ed"/><stop offset="66.7%" stop-color="#fe88ee"/><stop offset="100%" stop-color="#fff0ff"/></linearGradient>
+ <path id="cut" d="M0-173 132 14 -19 173 -132-17Z" pathLength="100"/>
+ <path id="star" d="M0-11 1-1 9 0 1 1 0 11 -1 1 -9 0 -1-1Z" fill="#fff0ff"/>
+ </defs>
+ <g transform="translate(900 205)">
+ <radialGradient id="aura"><stop stop-color="#7139ed" stop-opacity="0.24"/><stop offset="1" stop-color="#7139ed" stop-opacity="0"/></radialGradient><circle r="350" fill="url(#aura)"/>
+ <g stroke="#7139ed" opacity=".35" fill="none"><path d="M0-195 V195 M-220 0H220" stroke-dasharray="2 5"/><circle r="170"/><circle r="195" stroke-dasharray="1 7"/></g>
+ <g class="prism">
+ <path d="M-376 20 -132-17 -45 13" stroke-width="1.6" stroke="url(#ray)" fill="none"/>
+ <g fill="url(#upper)">
+ <path d="M0-173 132 14 -38 51Z"/>
+ <path d="M0-173 -38 51 -132-17Z" fill="url(#lower)"/>
+ <path d="M-132-17 -38 51 -19 173Z" fill="url(#ice)"/>
+ <path d="M132 14 -38 51 -19 173Z" fill="url(#lower)"/>
+ <path d="M0-173 -132-17 24-52 132 14Z" fill="#150927" opacity=".66"/>
+ <path d="M-132-17 24-52 -19 173Z" opacity=".7"/>
+ <path d="M-38 51 24-52 132 14Z" fill="url(#ice)" opacity=".56"/>
+ <path d="M24-52 90 36 -19 173Z" fill="url(#ice)" opacity=".64"/>
+ <path d="M-38 51 -132-17 -16-79Z" opacity=".9"/>
+ <path d="M0-173 -38 51 24-52Z" fill="#fff0ff" opacity=".17"/>
+ <path d="M-132-17 -38 51 132 14 -19 173Z" fill="#150927" opacity=".32"/>
+ </g>
+ <path d="M-45 13L316-183V199Z" fill="url(#fan)" opacity=".17"/>
+ <path d="M-45 13L316 -177" opacity="0.88" stroke="#ffb464" stroke-width="2"/><path d="M-45 13L316 -166" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -155" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -144" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -133" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -122" opacity="0.88" stroke="#ffb464" stroke-width="2"/><path d="M-45 13L316 -111" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -100" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -89" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -78" opacity="0.42" stroke="#ffb464" stroke-width="0.85"/><path d="M-45 13L316 -67" opacity="0.88" stroke="#7139ed" stroke-width="2"/><path d="M-45 13L316 -56" opacity="0.42" stroke="#7139ed" stroke-width="0.85"/><path d="M-45 13L316 -45" opacity="0.42" stroke="#7139ed" stroke-width="0.85"/><path d="M-45 13L316 -34" opacity="0.42" stroke="#7139ed" stroke-width="0.85"/><path d="M-45 13L316 -23" opacity="0.42" stroke="#7139ed" stroke-width="0.85"/><path d="M-45 13L316 -12" opacity="0.88" stroke="#7139ed" stroke-width="2"/><path d="M-45 13L316 -1" opacity="0.42" stroke="#7139ed" stroke-width="0.85"/><path d="M-45 13L316 10" opacity="0.42" stroke="#7139ed" stroke-width="0.85"/><path d="M-45 13L316 21" opacity="0.42" stroke="#7139ed" stroke-width="0.85"/><path d="M-45 13L316 32" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 43" opacity="0.88" stroke="#fe88ee" stroke-width="2"/><path d="M-45 13L316 54" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 65" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 76" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 87" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 98" opacity="0.88" stroke="#fe88ee" stroke-width="2"/><path d="M-45 13L316 109" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 120" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 131" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 142" opacity="0.42" stroke="#fe88ee" stroke-width="0.85"/><path d="M-45 13L316 153" opacity="0.88" stroke="#fff0ff" stroke-width="2"/><path d="M-45 13L316 164" opacity="0.42" stroke="#fff0ff" stroke-width="0.85"/><path d="M-45 13L316 175" opacity="0.42" stroke="#fff0ff" stroke-width="0.85"/><path d="M-45 13L316 186" opacity="0.42" stroke="#fff0ff" stroke-width="0.85"/><path d="M-45 13L316 197" opacity="0.42" stroke="#fff0ff" stroke-width="0.85"/>
+ <path d="M-132-17 -45 13" stroke="#fff0ff" stroke-width="2"/>
+ <g fill="none" stroke="#fff0ff">
+ <path d="M-132-17 -38 51 132 14 24-52Z M0-173 -38 51 -19 173 24-52Z" opacity=".56"/>
+ <use href="#cut" opacity=".68"/>
+ <use href="#cut" class="edge" stroke-width="2.8" stroke-dasharray="6 19"/>
+ </g>
+ <g class="beam"><use href="#star" x="-132" y="-17"/><use href="#star" x="-45" y="13"/><use href="#star" x="132" y="14"/><use href="#star" y="-173"/></g>
+ </g></g>
+ <defs><linearGradient id="readability"><stop offset="0" stop-color="#150927"/><stop offset=".38" stop-color="#150927" stop-opacity=".92"/><stop offset=".6" stop-color="#150927" stop-opacity="0"/></linearGradient></defs><rect width="1200" height="400" fill="url(#readability)"/></g>
+ <g transform="translate(68 0)" text-anchor="start" fill="#fff0ff" font-family="Helvetica Neue,Arial,sans-serif">
+ <g transform="translate(0 134)"><path d="M0 0h35" stroke="#fe88ee" stroke-width="3"/><text x="50" y="6" font-family="SFMono-Regular,Consolas,Liberation Mono,monospace" font-size="17" font-weight="600" letter-spacing="2" fill="#fff0ff" xml:space="preserve">GRAPHICS   /   WEBGL</text></g>
+ <text y="242" font-family="Helvetica Neue,Arial,sans-serif" font-size="100" font-weight="700" letter-spacing="-.045em">Spectrum</text>
+ <text y="300" font-size="27" opacity=".82">A shader workbench for the web</text>
+ </g>
+ <style>@media (prefers-reduced-motion: reduce){*{animation-play-state:paused!important}}</style>
+</svg>

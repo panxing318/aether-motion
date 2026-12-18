@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Make animated GitHub README covers in the browser, in the single-file offline editor, or from a standalone Node CLI.
+- Add 12 original SVG designs, eight color palettes, reduced-motion support, public repo import and editable SVG round trips.
+- Add the `aether-motion/covers` entry point and a framework-free custom element for all 80 original motion scenes.
+- The landing page now opens the cover editor. The existing player is available at `#showcase`. Studio links remain valid.
+
 ## 0.4.0
 
 - Add 68 new works including procedural sculptures, optical shaders, projected particles, kinetic type, mathematical models, physical systems and agent diagrams.

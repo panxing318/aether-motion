@@ -1,3 +1,5 @@
+import { CoverStudio } from './covers/CoverStudio';
+import { initialCover, readCover } from './covers/core';
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { Search, SlidersHorizontal, ArrowUpRight, Globe2, Github, Heart } from 'lucide-react';
@@ -16,13 +18,14 @@ function route() {
   const hash = location.hash.split('?')[0];
   if (hash === '#studio') return 'studio';
   if (['#collection', '#fx200', '#fx100', '#effects'].includes(hash)) return 'collection';
-  return 'showcase';
+  return hash === '#showcase' ? 'showcase' : 'covers';
 }
 
 export default function App() {
   const { language, setLanguage, t } = useI18n(),
     l = useLabels();
   const [page, setPage] = useState(route);
+  const [cover, setCover] = useState(() => readCover(location.hash) ?? initialCover);
   const [id, setId] = useState(() => decodeProject(location.hash)?.id ?? scenes[0].id);
   const [edits, save] = useState<Record<string, Project>>({});
   const [preview, hover] = useState('');
@@ -60,6 +63,7 @@ export default function App() {
   };
   const current = edits[id] ?? projectFor(id);
   const nav = [
+    ['covers', l('Covers', '封面', 'カバー', 'Portadas')],
     ['showcase', l('Showcase', '放映厅', 'ショーケース', 'Galería')],
     ['collection', l('Collection', '作品集', 'コレクション', 'Colección')],
     ['studio', l('Studio', '工作台', 'スタジオ', 'Estudio')],
@@ -67,6 +71,8 @@ export default function App() {
   useEffect(() => {
     const visit = () => {
       const shared = decodeProject(location.hash);
+      const draft = readCover(location.hash);
+      if (draft) setCover(draft);
       flag(!shared && location.hash.startsWith('#studio?'));
       if (shared) {
         select(shared.id);
@@ -95,7 +101,7 @@ export default function App() {
   return (
     <MotionProvider>
       <header className="mast">
-        <a href="#showcase" className="brand">
+        <a href="#covers" className="brand">
           <img width="36" height="36" src={import.meta.env.BASE_URL + 'favicon.svg'} alt="" />
           Aether Motion
         </a>
@@ -132,6 +138,7 @@ export default function App() {
         </div>
       </header>
       <main>
+        {page === 'covers' && <CoverStudio p={cover} update={setCover} />}
         {page === 'showcase' && (
           <Showcase id={id} select={select} saved={saved.includes(id)} toggle={() => toggle(id)} />
         )}
@@ -139,7 +146,7 @@ export default function App() {
           <section className="collection">
             <div className="studio-title">
               <h2>
-                {nav[1][1]} <small aria-live="polite">{results.length}</small>
+                {nav[2][1]} <small aria-live="polite">{results.length}</small>
               </h2>
               <label className="find">
                 <Search size={17} />
@@ -205,7 +212,7 @@ export default function App() {
                     </button>
                     <button
                       className="edit-tile"
-                      aria-label={nav[2][1] + ' ' + s.name}
+                      aria-label={nav[3][1] + ' ' + s.name}
                       onClick={() => {
                         select(s.id);
                         location.hash = 'studio';
